@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ITS KENNY MOSS | DJ, Artist, Creator</title>
-  <meta name="description" content="Kenny Moss: DJ, recording artist and content creator. Stream on Spotify, follow on TikTok and Instagram, and book Kenny for DJ sets, features and paid promotion.">
+  <title>ITS KENNY MOSS | Artist, Creator</title>
+  <meta name="description" content="Kenny Moss: recording artist and content creator. Stream on Spotify, follow on TikTok and Instagram, and work with Kenny on features and paid promotion.">
   <meta property="og:title" content="ITS KENNY MOSS">
-  <meta property="og:description" content="DJ. Artist. Creator. Listen on Spotify and book Kenny Moss.">
+  <meta property="og:description" content="Artist. Creator. Listen on Spotify and work with Kenny Moss.">
   <meta property="og:image" content="assets/img/red-door.jpg">
   <meta name="theme-color" content="#120f16">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,11 +29,11 @@
   <header class="nav" id="top">
     <a class="nav__logo" href="#top" aria-label="Its Kenny Moss, home">ITS KENNY MOSS<span>.</span></a>
     <nav class="nav__links" aria-label="Main">
-      <a href="#reach">Reach</a>
+      <a href="#reach">Stats</a>
       <a href="#music">Music</a>
       <a href="#journey">Follow My Journey</a>
       <a href="#promote">Promote My Music</a>
-      <a href="#book" class="nav__cta">Book Kenny</a>
+      <a href="#book" class="nav__cta">Work with Kenny</a>
     </nav>
     <div class="nav__social">
       <a class="soc soc--ig" href="https://www.instagram.com/itskennymoss" target="_blank" rel="noopener" aria-label="Kenny Moss on Instagram"><svg><use href="#i-instagram"/></svg></a>
@@ -44,11 +44,12 @@
   </header>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#reach">Reach</a>
+    <a href="#reach">Stats</a>
     <a href="#music">Music</a>
     <a href="#journey">Follow My Journey</a>
     <a href="#promote">Promote My Music</a>
-    <a href="#book">Book Kenny</a>
+    <a href="#services">Work With Me</a>
+    <a href="#book">Send a request</a>
     <div class="mobile-menu__social">
       <a class="soc soc--ig" href="https://www.instagram.com/itskennymoss" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
       <a class="soc soc--tt" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
@@ -62,10 +63,10 @@
       <div class="hero__copy">
         <p class="hero__hey">hey, it's</p>
         <h1 class="hero__title"><span>KENNY</span><span>MOSS</span></h1>
-        <p class="hero__roles">DJ <i>✦</i> Artist <i>✦</i> Creator</p>
+        <p class="hero__roles">Artist <i>✦</i> Creator</p>
         <div class="hero__ctas">
-          <a class="btn btn--lime" href="#music"><svg><use href="#i-spotify"/></svg> Listen to Kenny Moss</a>
-          <a class="btn btn--ghost" href="#book">Book Kenny <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--lime" href="#book">Work with Kenny <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#music"><svg><use href="#i-spotify"/></svg> Listen to Kenny Moss</a>
         </div>
         <div class="hero__quick">
           <a href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener" class="chip chip--pink"><svg><use href="#i-tiktok"/></svg>@itskennymoss</a>
@@ -78,23 +79,51 @@
         <div class="bubble">let's turn<br>it up!</div>
         <svg class="burst burst--1"><use href="#i-star"/></svg>
         <svg class="burst burst--2"><use href="#i-star"/></svg>
-        <span class="scribble">book me&nbsp;→</span>
+        <a class="scribble" href="#book">work with me&nbsp;→</a>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>LISTEN ON SPOTIFY ✦ FOLLOW @ITSKENNYMOSS ✦ PROMOTE YOUR MUSIC ✦ BOOK KENNY ✦ NEW SINGLE "EATAH" OUT NOW ✦ DJ SETS ✦ FEATURES ✦ PAID PROMO ✦&nbsp;</span>
-        <span>LISTEN ON SPOTIFY ✦ FOLLOW @ITSKENNYMOSS ✦ PROMOTE YOUR MUSIC ✦ BOOK KENNY ✦ NEW SINGLE "EATAH" OUT NOW ✦ DJ SETS ✦ FEATURES ✦ PAID PROMO ✦&nbsp;</span>
+        <span>LISTEN ON SPOTIFY ✦ FOLLOW @ITSKENNYMOSS ✦ PROMOTE YOUR MUSIC ✦ WORK WITH KENNY ✦ NEW SINGLE "EATAH" OUT NOW ✦ FEATURES ✦ PAID PROMO ✦&nbsp;</span>
+        <span>LISTEN ON SPOTIFY ✦ FOLLOW @ITSKENNYMOSS ✦ PROMOTE YOUR MUSIC ✦ WORK WITH KENNY ✦ NEW SINGLE "EATAH" OUT NOW ✦ FEATURES ✦ PAID PROMO ✦&nbsp;</span>
       </div>
     </div>
+
+    <!-- WORK WITH ME (router) -->
+    <section class="section services" id="services">
+      <div class="section__head">
+        <h2 class="marker">Work With Me</h2>
+        <p class="section__lede">Pick what you need. Every button opens the same short request form.</p>
+      </div>
+      <div class="services__grid">
+        <article class="svc card card--lime">
+          <span class="svc__num">01</span>
+          <h3>Features</h3>
+          <p>Need a verse, a hook or a collab on your next record? Send the track and the vision.</p>
+          <button class="btn btn--black" type="button" data-need="feature">Request a feature <svg><use href="#i-arrow"/></svg></button>
+        </article>
+        <article class="svc card card--pink">
+          <span class="svc__num">02</span>
+          <h3>Music Promotion</h3>
+          <p>Your song built into my TikToks and Reels: skits, mashups, fits and moments my audience already watches.</p>
+          <a class="btn btn--black" href="#promote">See the packages <svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc card card--purple">
+          <span class="svc__num">03</span>
+          <h3>Brand Promotion</h3>
+          <p>Get your brand or product in front of my audience on TikTok and Instagram, with content made in my voice.</p>
+          <button class="btn btn--black" type="button" data-need="brand">Pitch your brand <svg><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+    </section>
 
     <!-- THE NUMBERS DON'T LIE -->
     <section class="reach" id="reach">
       <div class="splat splat--1" aria-hidden="true"></div>
       <div class="splat splat--2" aria-hidden="true"></div>
       <div class="reach__inner">
-        <h2 class="ransom" data-ransom="THE NUMBERS DON'T LIE">The numbers don't lie</h2>
+        <h2 class="shout">The numbers don't lie</h2>
         <p class="reach__kicker">Real content. Real reach.</p>
 
         <div class="reach__hero">
@@ -170,7 +199,7 @@
     <section class="section journey" id="journey">
       <div class="section__head">
         <h2 class="marker">Follow My Journey</h2>
-        <p class="section__lede">Mixes, mashups, freestyles, fits and everything in between. Catch it first on TikTok and Instagram.</p>
+        <p class="section__lede">Mashups, freestyles, fits and everything in between. Catch it first on TikTok and Instagram.</p>
       </div>
 
       <!-- TikTok -->
@@ -185,12 +214,11 @@
             <figcaption><span class="sticker sticker--lime">the one that went viral</span><a href="https://www.tiktok.com/@itskennymoss/video/7547076344090316046" target="_blank" rel="noopener">Watch on TikTok</a></figcaption>
           </figure>
           <figure class="tt">
-            <div class="tt__frame"><iframe title="TikTok DJ mashup by @itskennymoss" src="https://www.tiktok.com/player/v1/7548854991197424910?description=1&amp;music_info=1&amp;rel=0" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>
-            <figcaption><span class="sticker sticker--pink">DJ mashup</span><a href="https://www.tiktok.com/@itskennymoss/video/7548854991197424910" target="_blank" rel="noopener">Watch on TikTok</a></figcaption>
+            <div class="tt__frame"><iframe title="TikTok mashup by @itskennymoss" src="https://www.tiktok.com/player/v1/7548854991197424910?description=1&amp;music_info=1&amp;rel=0" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>
+            <figcaption><span class="sticker sticker--pink">Mashup</span><a href="https://www.tiktok.com/@itskennymoss/video/7548854991197424910" target="_blank" rel="noopener">Watch on TikTok</a></figcaption>
           </figure>
           <div class="tt tt--playlists card card--pink">
             <h3>Binge the playlists</h3>
-            <a class="pl" href="https://www.tiktok.com/@itskennymoss/playlist/Dj%20mixes-7547942153977219854" target="_blank" rel="noopener"><span>🎧</span> DJ mixes <svg><use href="#i-arrow"/></svg></a>
             <a class="pl" href="https://www.tiktok.com/@itskennymoss/playlist/Freestyles-7559208465755933454" target="_blank" rel="noopener"><span>🎤</span> Freestyles <svg><use href="#i-arrow"/></svg></a>
             <a class="pl" href="https://www.tiktok.com/@itskennymoss/playlist/LOC%20CONTENT-7512823983339785003" target="_blank" rel="noopener"><span>✨</span> Loc content <svg><use href="#i-arrow"/></svg></a>
             <a class="btn btn--black btn--block" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg> See all videos</a>
@@ -243,7 +271,7 @@
             <li><b>Soundtrack</b>Your song scoring one of my TikToks.</li>
             <li><b>Comedy &amp; skits</b>Your track woven into a relatable or entertainment video.</li>
             <li><b>Song concept</b>A video idea built around your lyrics or hook.</li>
-            <li><b>DJ mashup</b>Your record in a mix or blend, where licensing allows.</li>
+            <li><b>Mashup</b>Your record blended into one of my mashups, where licensing allows.</li>
             <li><b>Instagram Reel</b>A Reel featuring your song.</li>
             <li><b>Creative promo</b>Custom content that introduces you to my audience.</li>
           </ul>
@@ -253,79 +281,18 @@
         <div class="packages" id="packages"><!-- from main.js PACKAGES --></div>
 
         <div class="imagine">
-          <h2 class="ransom" data-ransom="IMAGINE YOUR SONG HERE">Imagine your song here</h2>
+          <h2 class="shout">Imagine your song here</h2>
           <p class="imagine__lede">These are real videos from my page, posted as organic content. None of them were paid music placements. They show the kinds of videos your song could live in.</p>
           <div class="imagine__grid" id="imagine"><!-- from main.js IMAGINE --></div>
         </div>
 
         <div class="promo__cta">
-          <button class="btn btn--black btn--xl" type="button" data-promote="">Promote my music <svg><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--black btn--xl" type="button" data-need="feature-social">Promote my music <svg><use href="#i-arrow"/></svg></button>
           <p class="disclose">No set number of views, viral results or engagement is promised. Paid placements are labeled as sponsored or #ad, following platform rules and disclosure laws. Music use depends on each platform's rules and on you holding the rights to the track.</p>
         </div>
       </div>
     </section>
 
-    <!-- PROMOTE MY MUSIC QUESTIONNAIRE -->
-    <dialog class="pm" id="pm" aria-labelledby="pm-title">
-      <form class="pm__form" id="pm-form" novalidate>
-        <header class="pm__head">
-          <h2 id="pm-title">Promote my music</h2>
-          <ol class="pm__steps" aria-label="Steps"><li>Song</li><li>Campaign</li><li>Vision</li><li>Review</li></ol>
-          <button class="pm__x" type="button" data-close aria-label="Close">✕</button>
-        </header>
-
-        <fieldset class="pm__step" data-step="0">
-          <legend>You &amp; the song</legend>
-          <label>Package
-            <select name="package" id="pm-package"></select>
-          </label>
-          <label>Artist name<input name="artist" required autocomplete="name"></label>
-          <label>Contact email<input name="email" type="email" required autocomplete="email"></label>
-          <label>Song title<input name="song" required></label>
-          <label class="full">Streaming link<input name="link" type="url" placeholder="Spotify, Apple Music, SoundCloud..." required></label>
-          <label>Genre<input name="genre" placeholder="R&amp;B, rap, house..."></label>
-          <label>Release date<input name="release" type="date"></label>
-        </fieldset>
-
-        <fieldset class="pm__step" data-step="1" hidden>
-          <legend>Campaign</legend>
-          <div class="full"><span class="lbl">Platform</span>
-            <div class="chips-in">
-              <label class="ci"><input type="radio" name="platform" value="TikTok"> TikTok</label>
-              <label class="ci"><input type="radio" name="platform" value="Instagram"> Instagram</label>
-              <label class="ci"><input type="radio" name="platform" value="TikTok + Instagram" checked> Both</label>
-            </div>
-          </div>
-          <div class="full"><span class="lbl">Type of content (pick any)</span>
-            <div class="chips-in" id="pm-types"></div>
-          </div>
-          <label class="full">Campaign goals<textarea name="goals" rows="2" placeholder="New single push, grow monthly listeners, build a TikTok sound..."></textarea></label>
-          <label class="full">Target audience<input name="audience" placeholder="Who should hear this?"></label>
-          <label>Desired campaign date<input name="when" type="date"></label>
-          <label>Promotional budget<input name="budget" placeholder="e.g. $250"></label>
-        </fieldset>
-
-        <fieldset class="pm__step" data-step="2" hidden>
-          <legend>Your vision</legend>
-          <label class="full">Describe the video you picture<textarea name="vision" rows="4" placeholder="The vibe, a skit idea, the part of the song that should hit..."></textarea></label>
-          <label class="full">Song file / cover art / promo kit (link)<input name="assets" type="url" placeholder="Google Drive, Dropbox, WeTransfer..."></label>
-          <p class="hint full">No uploads here. Share a link above, or attach files to the email that opens when you send.</p>
-          <label class="full">Anything else?<textarea name="extra" rows="2"></textarea></label>
-        </fieldset>
-
-        <fieldset class="pm__step" data-step="3" hidden>
-          <legend>Review</legend>
-          <div class="pm__review full" id="pm-review"></div>
-        </fieldset>
-
-        <p class="form-msg" id="pm-msg" role="status"></p>
-        <footer class="pm__nav">
-          <button class="btn btn--ghost-dark" type="button" id="pm-back">Back</button>
-          <button class="btn btn--pink" type="button" id="pm-next">Next <svg><use href="#i-arrow"/></svg></button>
-          <button class="btn btn--pink" type="submit" id="pm-send" hidden>Send request <svg><use href="#i-arrow"/></svg></button>
-        </footer>
-      </form>
-    </dialog>
 
     <!-- VIDEO MODAL -->
     <dialog class="vm" id="vm" aria-label="Watch video">
@@ -334,61 +301,96 @@
       <a class="btn btn--pink" id="vm-link" href="#" target="_blank" rel="noopener">Open on TikTok <svg><use href="#i-arrow"/></svg></a>
     </dialog>
 
-    <!-- SERVICES -->
-    <section class="section services" id="services">
-      <div class="section__head">
-        <h2 class="marker">Work With Me</h2>
-      </div>
-      <div class="services__grid">
-        <article class="svc card card--lime">
-          <span class="svc__num">01</span>
-          <h3>DJ Bookings</h3>
-          <p>Clubs, parties, pop-ups, brand events and private bookings. Mashups and blends built for the room.</p>
-          <a class="btn btn--black" href="#book" data-type="DJ booking">Book a set <svg><use href="#i-arrow"/></svg></a>
-        </article>
-        <article class="svc card card--pink">
-          <span class="svc__num">02</span>
-          <h3>Features</h3>
-          <p>Need a verse, a hook or a collab on your next record? Send the track and the vision.</p>
-          <a class="btn btn--black" href="#book" data-type="Feature">Request a feature <svg><use href="#i-arrow"/></svg></a>
-        </article>
-        <article class="svc card card--purple">
-          <span class="svc__num">03</span>
-          <h3>Paid Promotion</h3>
-          <p>Get your song, brand or product in front of my audience on TikTok and Instagram with content made in my voice.</p>
-          <a class="btn btn--black" href="#promote">See music packages <svg><use href="#i-arrow"/></svg></a>
-        </article>
-      </div>
-    </section>
 
-    <!-- BOOKING -->
+    <!-- REQUEST (one intake for features, music promo and brand promo) -->
     <section class="section book" id="book">
       <div class="book__wrap card card--cream">
         <div class="book__intro">
-          <h2 class="book__title">Don't call.<br><span>Just book.</span></h2>
-          <p>Fill this in and it opens an email to Kenny with everything ready to send. Rather DM? Hit me on Instagram or TikTok.</p>
+          <h2 class="book__title">Don't call.<br><span>Just send it.</span></h2>
+          <p>Tell me what you need in a few quick steps. It lands straight in my inbox and I reply by email.</p>
+          <ol class="next" aria-label="What happens next">
+            <li><span><b>You send</b> the request here.</span></li>
+            <li><span><b>I reply</b> by email with ideas and a quote.</span></li>
+            <li><span><b>We lock it in</b>: dates, deliverables, payment.</span></li>
+            <li><span><b>It goes live</b>, labeled as sponsored.</span></li>
+          </ol>
+          <p class="book__alt">Rather DM? Hit me on Instagram or TikTok.</p>
           <div class="book__dm">
             <a class="soc soc--ig" href="https://www.instagram.com/itskennymoss" target="_blank" rel="noopener" aria-label="DM on Instagram"><svg><use href="#i-instagram"/></svg></a>
             <a class="soc soc--tt" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener" aria-label="Message on TikTok"><svg><use href="#i-tiktok"/></svg></a>
           </div>
         </div>
-        <form class="book__form" id="book-form" novalidate>
-          <label>Your name<input name="name" required autocomplete="name"></label>
-          <label>Email<input name="email" type="email" required autocomplete="email"></label>
-          <label>What do you need?
-            <select name="type" id="book-type">
-              <option>DJ booking</option>
-              <option>Feature</option>
-              <option>Paid promotion</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label>Date (if any)<input name="date" type="date"></label>
-          <label>Budget<input name="budget" placeholder="e.g. $500"></label>
-          <label class="full">Details<textarea name="details" rows="4" placeholder="Venue, city, set length, the song, the brand..." required></textarea></label>
-          <p class="form-msg full" id="form-msg" role="status"></p>
-          <button class="btn btn--pink full" type="submit">Send booking request <svg><use href="#i-arrow"/></svg></button>
-        </form>
+
+        <div class="intake-wrap">
+          <form class="intake" id="intake" novalidate>
+            <ol class="intake__steps" aria-label="Steps"><li>What</li><li>Details</li><li>Vision</li><li>Review</li></ol>
+
+            <fieldset class="intake__step" data-step="0">
+              <legend>What do you need?</legend>
+              <div class="full" role="radiogroup" aria-label="What do you need?">
+                <div class="needs" id="needs"><!-- from main.js NEEDS --></div>
+              </div>
+              <label>Your name<input name="name" required autocomplete="name"></label>
+              <label>Email<input name="email" type="email" required autocomplete="email"></label>
+              <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </fieldset>
+
+            <fieldset class="intake__step" data-step="1" hidden>
+              <legend>The details</legend>
+              <label data-need="music">Song title<input name="song" required></label>
+              <label data-need="music">Artist name<input name="artist"></label>
+              <label class="full" data-need="music">Streaming link<input name="link" type="url" placeholder="Spotify, Apple Music, SoundCloud..." required></label>
+              <label data-need="music">Genre<input name="genre" placeholder="R&amp;B, rap, house..."></label>
+              <label data-need="music">Release date<input name="release" type="date"></label>
+              <div class="full" data-need="promo"><span class="lbl">Platform</span>
+                <div class="chips-in">
+                  <label class="ci"><input type="radio" name="platform" value="TikTok"> TikTok</label>
+                  <label class="ci"><input type="radio" name="platform" value="Instagram"> Instagram</label>
+                  <label class="ci"><input type="radio" name="platform" value="TikTok + Instagram" checked> Both</label>
+                </div>
+              </div>
+              <div class="full" data-need="music-promo"><span class="lbl">Type of content (pick any)</span>
+                <div class="chips-in" id="types"></div>
+              </div>
+              <label data-need="brand">Brand, product or project<input name="brand" required></label>
+              <label data-need="brand">Website or link<input name="brandlink" type="url" placeholder="https://"></label>
+              <label data-need="other" class="full">What's it about?<input name="topic" required placeholder="A collab, an interview, an event..."></label>
+              <label>Date you're aiming for<input name="when" type="date"></label>
+              <label>Budget<input name="budget" placeholder="e.g. $250"></label>
+            </fieldset>
+
+            <fieldset class="intake__step" data-step="2" hidden>
+              <legend>Your vision</legend>
+              <label class="full">Describe what you have in mind<textarea name="vision" rows="4" required placeholder="The vibe, a skit idea, the part of the song that should hit, what the brand wants people to feel..."></textarea></label>
+              <label class="full" data-need="music">Song file, cover art or promo kit (link)<input name="assets" type="url" placeholder="Google Drive, Dropbox, WeTransfer..."></label>
+              <label class="full">Anything else?<textarea name="extra" rows="2"></textarea></label>
+            </fieldset>
+
+            <fieldset class="intake__step" data-step="3" hidden>
+              <legend>Review</legend>
+              <div class="intake__review full" id="review"></div>
+            </fieldset>
+
+            <p class="form-msg" id="intake-msg" role="status" aria-live="polite"></p>
+            <footer class="intake__nav">
+              <button class="btn btn--ghost-dark" type="button" id="intake-back">Back</button>
+              <button class="btn btn--pink" type="button" id="intake-next">Next <svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--pink" type="submit" id="intake-send" hidden>Send request <svg><use href="#i-arrow"/></svg></button>
+            </footer>
+          </form>
+
+          <div class="sent" id="sent" hidden tabindex="-1">
+            <p class="sent__stamp">Sent ✦</p>
+            <h3>Got it. Talk soon.</h3>
+            <p>Your request is in my inbox. I'll reply to <b id="sent-email"></b> with ideas and next steps.</p>
+            <p class="lbl">While you wait</p>
+            <div class="sent__ctas">
+              <a class="btn btn--black" href="https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz" target="_blank" rel="noopener"><svg><use href="#i-spotify"/></svg> Follow on Spotify</a>
+              <a class="btn btn--ghost-dark" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg> Follow on TikTok</a>
+            </div>
+            <button class="link-btn" type="button" id="sent-again">Send another request</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -401,10 +403,12 @@
       <li><a class="fs fs--sp" href="https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz" target="_blank" rel="noopener"><span class="fs__icon"><svg><use href="#i-spotify"/></svg></span><span class="fs__label"><small>Spotify</small>Kenny Moss</span></a></li>
     </ul>
     <nav class="footer__nav" aria-label="Footer">
-      <a href="#reach">Reach</a><a href="#music">Music</a><a href="#journey">Follow My Journey</a><a href="#promote">Promote My Music</a><a href="#services">Services</a><a href="#book">Book</a>
+      <a href="#reach">Stats</a><a href="#music">Music</a><a href="#journey">Follow My Journey</a><a href="#promote">Promote My Music</a><a href="#services">Work With Me</a><a href="#book">Send a request</a>
     </nav>
     <p class="footer__fine">© <span id="year">2026</span> Kenny Moss. All rights reserved.</p>
   </footer>
+
+  <a class="mbar" href="#book" id="mbar">Work with Kenny <svg><use href="#i-arrow"/></svg></a>
 
   <script src="main.js"></script>
 </body>
