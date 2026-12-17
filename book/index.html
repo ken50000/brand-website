@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik+Dirt&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="booking.css">
 </head>
 <body class="bookpage">
   <!-- SVG icon sprite -->
@@ -79,7 +80,7 @@
           <span class="tiles-line" data-tiles="HAPPEN." aria-hidden="true"></span>
         </h1>
         <p class="bk-sub">Whether you want your music heard, your content seen, or your brand put on the map, let's work.</p>
-        <p class="bk-how"><span>1. Pick a service</span> <i>♥</i> <span>2. Answer a few questions</span> <i>♥</i> <span>3. I reply by email</span></p>
+        <p class="bk-how"><span>1. Pick a service</span> <i>♥</i> <span>2. Answer a few questions in the pop-up</span> <i>♥</i> <span>3. I reply by email</span></p>
         <nav class="bk-jump" aria-label="Service categories"><a href="#promo"><b>01</b> Promote something</a><a href="#talent"><b>02</b> Book my talent</a></nav>
       </div>
     </section>
@@ -108,42 +109,6 @@
       </article>
     </section>
 
-    <section class="bk-flow" id="request" hidden aria-labelledby="flow-title">
-      <div class="flow">
-        <header class="flow__head">
-          <div>
-            <p class="flow__kicker">Your request</p>
-            <h2 class="flow__title" id="flow-title"></h2>
-          </div>
-          <span class="price-sticker" id="flow-price"></span>
-          <button class="flow__change" type="button" id="flow-change">← Change service</button>
-        </header>
-        <div class="flow__progress" aria-hidden="true"><span id="flow-bar"></span></div>
-        <ol class="flow__steps" id="flow-steps" aria-label="Steps"></ol>
-        <form class="flow__form" id="flow-form" novalidate>
-          <div class="flow__stage" id="flow-stage"></div>
-          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="form-msg" id="flow-msg" role="status" aria-live="polite"></p>
-          <footer class="flow__nav">
-            <button class="btn btn--ghost-dark" type="button" id="flow-back">Back</button>
-            <button class="btn btn--pink" type="button" id="flow-next">Next <svg><use href="#i-arrow"/></svg></button>
-            <button class="btn btn--pink" type="submit" id="flow-send" hidden>Send request <svg><use href="#i-arrow"/></svg></button>
-          </footer>
-        </form>
-        <div class="done" id="flow-done" hidden tabindex="-1">
-          <svg class="done__splat" aria-hidden="true"><use href="#i-splat11"/></svg>
-          <p class="done__stamp">Sent ✦</p>
-          <h3>You're in. Talk soon.</h3>
-          <p>Your request is in my inbox. I'll reply to <b id="done-email"></b> with ideas and next steps.</p>
-          <div class="done__ctas">
-            <a class="btn btn--black" href="https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz" target="_blank" rel="noopener"><svg><use href="#i-spotify"/></svg> Follow on Spotify</a>
-            <a class="btn btn--ghost-dark" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg> Follow on TikTok</a>
-          </div>
-          <p class="done__links"><button class="link-btn" type="button" id="done-again">Book something else</button> · <a href="../">Back to the homepage</a></p>
-        </div>
-      </div>
-    </section>
-
     <p class="bk-fine">Prices are starting estimates until Kenny confirms. No set number of views, viral results or engagement is promised. Paid placements are labeled as sponsored or #ad, and music use depends on each platform's rules and on you holding the rights to the track.</p>
   </main>
 
@@ -160,6 +125,7 @@
     <p class="footer__fine">© <span id="year">2026</span> Kenny Moss. All rights reserved.</p>
   </footer>
 
+  <script src="booking.js"></script>
   <script src="book.js"></script>
 </body>
 </html>

@@ -254,7 +254,7 @@ $("#packages").innerHTML = PACKAGES.map((p, i) => `
     <p class="pk__price">${priceLabel(p.price)}</p>
     <ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
     ${p.note ? `<p class="pk__note">${esc(p.note)}</p>` : ""}
-    <a class="btn ${p.hot ? "btn--black" : "btn--pink"} btn--block" href="book/?service=${BOOK_KEY[p.key]}">${p.price == null ? "Request a quote" : "Book this package"} ${icon("arrow")}</a>
+    <a class="btn ${p.hot ? "btn--on-dark" : "btn--pink"} btn--block" href="book/?service=${BOOK_KEY[p.key]}" data-service="${BOOK_KEY[p.key]}" aria-haspopup="dialog">${p.price == null ? "Request a quote" : "Book this package"} ${icon("arrow")}</a>
   </article>`).join("");
 
 const byId = Object.fromEntries(TT_HITS.map((v) => [v.id, v]));
@@ -283,7 +283,7 @@ document.addEventListener("click", (e) => {
 });
 vm.addEventListener("click", (e) => { if (e.target === vm) vm.close(); });
 // old deep link to the promo questionnaire now lives on the booking page
-if (location.hash === "#promote-my-music") location.replace("book/?service=promote-song");
+if (location.hash === "#promote-my-music") history.replaceState(null, "", "?service=promote-song#promote");
 
 /* ---------------- mobile "Book me" bar ---------------- */
 const mbar = $("#mbar");

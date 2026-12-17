@@ -690,3 +690,9 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
   .poster__rank { width: 42px; height: 42px; font-size: 1.1rem; top: -14px; left: -10px; }
   .poster--top .poster__rank { width: 50px; height: 50px; font-size: 1.3rem; }
 }
+
+/* button on the black (featured) package card: visible outline, hover and pressed states */
+.btn--on-dark { background: var(--hot); color: #000; border: 3px solid var(--paper); box-shadow: 5px 5px 0 var(--paper); font-weight: 800; }
+.btn--on-dark:hover { background: var(--lime); border-color: var(--paper); box-shadow: 8px 8px 0 var(--paper); }
+.btn--on-dark:active { background: var(--lime); transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--paper); }
+.btn--on-dark:focus-visible { outline: 3px dashed var(--lime); outline-offset: 4px; }
