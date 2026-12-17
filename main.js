@@ -206,7 +206,7 @@ function countUp(el) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const t0 = performance.now(), dur = 1400;
   const tick = (t) => {
-    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    const p = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
     el.textContent = (to * e).toFixed(dec) + suf;
     if (p < 1) requestAnimationFrame(tick); else el.textContent = (dec ? to.toFixed(1) : Math.round(to)) + suf;
   };
