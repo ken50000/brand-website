@@ -63,45 +63,44 @@
   </div>
 
   <main id="main">
-    <!-- 1. POSTER INTRO -->
+    <!-- 1. INTRO: horizontal photocopy collage band -->
     <section class="flyer" id="flyer" aria-labelledby="flyer-title">
-      <div class="flyer__art" id="flyer-art">
-        <div class="flyer__grit" aria-hidden="true"></div>
-        <img class="layer face" data-depth="-14" src="assets/poster/kenny-face-ht.webp" alt="" aria-hidden="true">
+      <div class="band" aria-hidden="true">
+        <div class="band__grit"></div>
+        <div class="band__track">
+          <div class="band__set">
+            <img class="b b--face" src="assets/poster/kenny-face-ht.webp" alt="">
+            <img class="b b--cut" src="assets/poster/kenny-main.webp" alt="">
+            <img class="b b--scrap b--tilt-r" src="assets/poster/scrap-chess.webp" alt="">
+            <svg class="b b--splat"><use href="#i-splat3"/></svg>
+            <img class="b b--cut" src="assets/poster/kenny-side.webp" alt="">
+            <img class="b b--ghost" src="assets/poster/kenny-main-ht.webp" alt="">
+            <img class="b b--scrap b--tilt-l" src="assets/poster/scrap-lounge.webp" alt="">
+            <svg class="b b--splat b--splat-w"><use href="#i-splat29"/></svg>
+            <img class="b b--scrap b--tilt-r" src="assets/poster/scrap-beanie.webp" alt="">
+          </div>
+          <div class="band__set">
+            <img class="b b--face" src="assets/poster/kenny-face-ht.webp" alt="">
+            <img class="b b--cut" src="assets/poster/kenny-main.webp" alt="">
+            <img class="b b--scrap b--tilt-r" src="assets/poster/scrap-chess.webp" alt="">
+            <svg class="b b--splat"><use href="#i-splat3"/></svg>
+            <img class="b b--cut" src="assets/poster/kenny-side.webp" alt="">
+            <img class="b b--ghost" src="assets/poster/kenny-main-ht.webp" alt="">
+            <img class="b b--scrap b--tilt-l" src="assets/poster/scrap-lounge.webp" alt="">
+            <svg class="b b--splat b--splat-w"><use href="#i-splat29"/></svg>
+            <img class="b b--scrap b--tilt-r" src="assets/poster/scrap-beanie.webp" alt="">
+          </div>
+        </div>
+        <div class="band__shade"></div>
+      </div>
 
-        <svg class="splash splash--a" data-depth="10" aria-hidden="true"><use href="#i-splat3"/></svg>
-        <svg class="splash splash--b" data-depth="18" aria-hidden="true"><use href="#i-splat11"/></svg>
-        <svg class="splash splash--c" data-depth="-8" aria-hidden="true"><use href="#i-splat29"/></svg>
-
-        <p class="flyer__its" aria-hidden="true"><span>ITS</span></p>
-        <h1 class="flyer__title" id="flyer-title" aria-label="Kenny Moss">
-          <span class="tiles tiles--kenny" data-tiles="KENNY" aria-hidden="true"></span>
-          <span class="tiles tiles--moss" data-tiles="MOSS" aria-hidden="true"></span>
+      <div class="flyer__copy">
+        <h1 class="flyer__title" id="flyer-title" aria-label="Its Kenny Moss">
+          <span class="flyer__its" aria-hidden="true">ITS</span>
+          <span class="tiles" data-tiles="KENNY" aria-hidden="true"></span>
+          <span class="tiles" data-tiles="MOSS" aria-hidden="true"></span>
         </h1>
-
-        <img class="layer cut cut--side" data-depth="8" src="assets/poster/kenny-side.webp" alt="Kenny Moss in a striped shirt, hand in hair, cut out like a photocopied sticker">
-        <img class="layer ghost" data-depth="22" src="assets/poster/kenny-main-ht.webp" alt="" aria-hidden="true">
-        <div class="layer cut cut--main" data-depth="14">
-          <img src="assets/poster/kenny-main.webp" alt="Kenny Moss in a Two Seater tee and cargo pants, photocopied in black and white">
-          <svg class="scrawl" viewBox="0 0 200 420" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M102 8C40 10 18 70 22 140c4 80-14 160 4 230 12 40 60 48 96 40 50-12 62-60 60-120-2-80 10-150-8-210C160 30 130 6 96 12 70 16 58 30 62 34"/></svg>
-        </div>
-
-        <figure class="layer scrap scrap--chess" data-depth="26"><img src="assets/poster/scrap-chess.webp" alt="Kenny playing chess by candlelight, torn photocopy" loading="lazy"><span class="tape"></span></figure>
-        <figure class="layer scrap scrap--lounge" data-depth="-18"><img src="assets/poster/scrap-lounge.webp" alt="Kenny sipping a drink in a lounge, torn photocopy" loading="lazy"><span class="tape"></span></figure>
-        <figure class="layer scrap scrap--beanie" data-depth="30"><img src="assets/poster/scrap-beanie.webp" alt="Kenny in a beanie in the car, torn photocopy" loading="lazy"><span class="tape"></span></figure>
-
-        <div class="doodles" aria-hidden="true">
-          <svg class="dd dd--star1" data-depth="34"><use href="#i-star"/></svg>
-          <svg class="dd dd--star2" data-depth="-24"><use href="#i-star"/></svg>
-          <svg class="dd dd--heart1" data-depth="20" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
-          <svg class="dd dd--heart2" data-depth="-30" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
-          <svg class="dd dd--heart3" data-depth="12" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
-          <svg class="dd dd--squig" viewBox="0 0 120 40"><path pathLength="1" d="M4 30C18 4 30 4 36 24s18 18 26-2 22-20 28 0 16 14 26-8"/></svg>
-          <span class="sticker-blob" data-depth="28">let's turn<br>it up!</span>
-          <span class="stamp" data-depth="-10">viral content<br>✦ since 2022 ✦</span>
-        </div>
-
-        <div class="flyer__copy">
+        <div class="flyer__row">
           <p class="flyer__roles"><span>Artist</span> <i>♥</i> <span>Creator</span> <i>♥</i> <span>Viral content</span></p>
           <div class="flyer__ctas">
             <a class="btn btn--pink btn--big" href="book/">Book me <svg><use href="#i-arrow"/></svg></a>
@@ -113,7 +112,6 @@
           </div>
         </div>
       </div>
-      <div class="intro-splat" aria-hidden="true"><svg><use href="#i-splat11"/></svg></div>
     </section>
 
     <div class="ticker" aria-hidden="true">

@@ -280,42 +280,19 @@ if ("IntersectionObserver" in window) {
   [$(".flyer__ctas"), $(".poster-cta"), $(".footer")].forEach((el) => barIO.observe(el));
 }
 
-/* ---------------- flyer intro: tiles, intro animation, parallax ---------------- */
+/* ---------------- intro: torn-tile name + drifting photo band ---------------- */
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll(".tiles[data-tiles]").forEach((t, w) => {
+document.querySelectorAll(".flyer .tiles[data-tiles]").forEach((t, w) => {
   t.innerHTML = [...t.dataset.tiles].map((c, i) => {
-    const r = (((c.charCodeAt(0) * 13 + i * 29 + w * 7) % 13) - 6) * 0.9;
-    const y = (((c.charCodeAt(0) * 5 + i * 17) % 9) - 4) * 0.012;
-    return `<span class="tile${(i + w) % 4 === 2 ? " tile--pink" : ""}" style="--r:${r}deg;--y:${y}em;--i:${i + w * 5}">${esc(c)}</span>`;
+    const r = (((c.charCodeAt(0) * 13 + i * 29 + w * 7) % 13) - 6) * 0.7;
+    return `<span class="tile${(i + w) % 4 === 2 ? " tile--pink" : ""}" style="--r:${r}deg;--i:${i + w * 5}">${esc(c)}</span>`;
   }).join("");
 });
 const flyer = $("#flyer");
-if (!reduceMotion) {
-  let seenIntro = false;
-  try { seenIntro = sessionStorage.getItem("km-intro") === "1"; sessionStorage.setItem("km-intro", "1"); } catch (_) {}
-  flyer.classList.add(seenIntro ? "is-quick" : "is-intro");
-  requestAnimationFrame(() => requestAnimationFrame(() => flyer.classList.add("is-in")));
-  // parallax: pointer on desktop, scroll everywhere
-  const layers = [...flyer.querySelectorAll("[data-depth]")];
-  let px = 0, py = 0, sy = 0, queued = false;
-  const paint = () => {
-    queued = false;
-    layers.forEach((l) => {
-      const d = parseFloat(l.dataset.depth);
-      l.style.translate = `${(px * d).toFixed(1)}px ${(py * d - sy * d * 0.02).toFixed(1)}px`;
-    });
-  };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-  if (matchMedia("(pointer: fine)").matches) {
-    flyer.addEventListener("pointermove", (e) => {
-      const r = flyer.getBoundingClientRect();
-      px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; queue();
-    });
-    flyer.addEventListener("pointerleave", () => { px = py = 0; queue(); });
-  }
-  addEventListener("scroll", () => { const y = scrollY; if (y < innerHeight * 1.2) { sy = y; queue(); } }, { passive: true });
-} else {
-  flyer.classList.add("is-in");
+requestAnimationFrame(() => flyer.classList.add("is-in"));
+// pause the drifting band while it's off screen
+if (!reduceMotion && "IntersectionObserver" in window) {
+  new IntersectionObserver(([en]) => flyer.classList.toggle("is-paused", !en.isIntersecting)).observe(flyer);
 }
 
 /* ---------------- ransom-note headlines ---------------- */
