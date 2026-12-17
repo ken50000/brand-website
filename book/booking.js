@@ -145,7 +145,19 @@ const SERVICES = [
         { n: "music", l: "Music requirements", t: "textarea", full: true, ph: "Songs you'd like, sound system, live band or backing tracks, soundcheck time..." },
         F.budgetReq, F.details),
     ] },
-  { key: "appearance", group: "perform", num: "02", name: "Appearances", blurb: "Book me to make an appearance at your event or be part of an entertainment opportunity.",
+  { key: "dj", group: "perform", num: "02", name: "DJ booking", blurb: "Book me to DJ your party, club night, event or launch.",
+    includes: ["Club nights", "Parties and private events", "Brand events and pop-ups", "Launches and after-parties", "Custom sets"], price: null, icon: "🎧",
+    steps: [
+      step("You", F.name, F.email),
+      step("The event", { n: "date", l: "Event date", t: "date", req: true }, { n: "location", l: "Location", req: true, ph: "Venue, city" },
+        { n: "eventtype", l: "Event type", t: "select", opts: EVENT_TYPES, req: true }, { n: "setlength", l: "Set duration", req: true, ph: "e.g. 2 hours" },
+        { n: "audience", l: "Expected crowd size", t: "number", ph: "e.g. 150" }),
+      step("The vibe",
+        { n: "music", l: "Music preferences", t: "textarea", req: true, full: true, ph: "Genres, eras, must-plays, do-not-plays..." },
+        { n: "gear", l: "Equipment at the venue", t: "radio", opts: ["Full DJ setup provided", "Speakers only", "Nothing yet", "Not sure"], full: true },
+        F.budgetReq, F.details),
+    ] },
+  { key: "appearance", group: "perform", num: "03", name: "Appearances", blurb: "Book me to make an appearance at your event or be part of an entertainment opportunity.",
     includes: ["Guest appearances", "Event appearances", "Hosted events, where applicable", "Special appearances", "Creative and entertainment events"], price: null, icon: "✨",
     steps: [
       step("You", F.name, F.email),
@@ -155,7 +167,7 @@ const SERVICES = [
         { n: "kind", l: "What type of appearance is requested?", t: "radio", opts: APPEARANCE_TYPES, req: true, full: true },
         { n: "time", l: "Expected time commitment", req: true, ph: "e.g. 2 hours" }, F.budgetReq, F.details),
     ] },
-  { key: "promo-appearance", group: "perform", num: "03", name: "Promotional appearances & campaigns", blurb: "Book me for promotional work for brands, artists, events and businesses.",
+  { key: "promo-appearance", group: "perform", num: "04", name: "Promotional appearances & campaigns", blurb: "Book me for promotional work for brands, artists, events and businesses.",
     includes: ["Brand appearances", "Promotional campaigns", "Event promotions", "Sponsored appearances", "Artist and music promotions"], price: null, icon: "📣",
     steps: [
       step("You", { n: "brand", l: "Brand or organization name", req: true, ac: "organization" }, { n: "contact", l: "Contact name", req: true, ac: "name" }, F.email),
@@ -167,7 +179,7 @@ const SERVICES = [
     ] },
 ];
 // Old links still land somewhere sensible.
-const ALIASES = { "song-content": "promote-song", dj: "live-performance", collab: "song-feature", "brand-partnership": "promo-appearance" };
+const ALIASES = { "song-content": "promote-song", collab: "song-feature", "brand-partnership": "promo-appearance" };
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
