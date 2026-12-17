@@ -146,31 +146,39 @@
     <section class="section journey" id="journey">
       <div class="section__head">
         <h2 class="marker">The Content</h2>
-        <p class="section__lede">Skits, mashups, freestyles, fits and everything in between. This is what my audience shows up for, and catches first on TikTok.</p>
+        <p class="section__lede">Skits, mashups, freestyles, fits and everything in between. Here's what hit hardest, split by platform so you know exactly where each number comes from.</p>
       </div>
 
+      <nav class="vh-jump" aria-label="Jump to a platform">
+        <a class="vh-jump__btn vh-jump__btn--tt" href="#tt-viral"><svg><use href="#i-tiktok"/></svg> TikTok viral hits</a>
+        <a class="vh-jump__btn vh-jump__btn--ig" href="#ig-viral"><svg><use href="#i-instagram"/></svg> Instagram viral hits</a>
+      </nav>
+
       <!-- TikTok -->
-      <div class="platform platform--tiktok">
-        <div class="platform__bar">
-          <span class="platform__badge"><svg><use href="#i-tiktok"/></svg> TikTok</span>
-          <a class="btn btn--pink" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener">Follow @itskennymoss <svg><use href="#i-arrow"/></svg></a>
+      <div class="vh vh--tt" id="tt-viral">
+        <header class="vh__head">
+          <svg class="vh__logo" aria-hidden="true"><use href="#i-tiktok"/></svg>
+          <h3 class="vh__title"><span>TikTok</span> Viral hits</h3>
+          <p class="vh__sum" id="tt-sum"><!-- main.js --></p>
+          <a class="btn btn--white" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener">Follow @itskennymoss <svg><use href="#i-arrow"/></svg></a>
+        </header>
+        <div class="posters" id="tt-hits"><!-- from main.js TT_HITS --></div>
+        <div class="vh__more">
+          <span>Binge the playlists:</span>
+          <a class="pl" href="https://www.tiktok.com/@itskennymoss/playlist/Freestyles-7559208465755933454" target="_blank" rel="noopener"><span>🎤</span> Freestyles <svg><use href="#i-arrow"/></svg></a>
+          <a class="pl" href="https://www.tiktok.com/@itskennymoss/playlist/LOC%20CONTENT-7512823983339785003" target="_blank" rel="noopener"><span>✨</span> Loc content <svg><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="tiktok-grid">
-          <figure class="tt">
-            <div class="tt__frame"><iframe title="TikTok video by @itskennymoss: Burn so bad" src="https://www.tiktok.com/player/v1/7547076344090316046?description=1&amp;music_info=1&amp;rel=0" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>
-            <figcaption><span class="sticker sticker--lime">the one that went viral</span><a href="https://www.tiktok.com/@itskennymoss/video/7547076344090316046" target="_blank" rel="noopener">Watch on TikTok</a></figcaption>
-          </figure>
-          <figure class="tt">
-            <div class="tt__frame"><iframe title="TikTok mashup by @itskennymoss" src="https://www.tiktok.com/player/v1/7548854991197424910?description=1&amp;music_info=1&amp;rel=0" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy"></iframe></div>
-            <figcaption><span class="sticker sticker--pink">Mashup</span><a href="https://www.tiktok.com/@itskennymoss/video/7548854991197424910" target="_blank" rel="noopener">Watch on TikTok</a></figcaption>
-          </figure>
-          <div class="tt tt--playlists card card--pink">
-            <h3>Binge the playlists</h3>
-            <a class="pl" href="https://www.tiktok.com/@itskennymoss/playlist/Freestyles-7559208465755933454" target="_blank" rel="noopener"><span>🎤</span> Freestyles <svg><use href="#i-arrow"/></svg></a>
-            <a class="pl" href="https://www.tiktok.com/@itskennymoss/playlist/LOC%20CONTENT-7512823983339785003" target="_blank" rel="noopener"><span>✨</span> Loc content <svg><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--black btn--block" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg> See all videos</a>
-          </div>
-        </div>
+      </div>
+
+      <!-- Instagram -->
+      <div class="vh vh--ig" id="ig-viral">
+        <header class="vh__head">
+          <svg class="vh__logo" aria-hidden="true"><use href="#i-instagram"/></svg>
+          <h3 class="vh__title"><span>Instagram</span> Viral hits</h3>
+          <p class="vh__sum" id="ig-sum"><!-- main.js --></p>
+          <a class="btn btn--white" href="https://www.instagram.com/itskennymoss/" target="_blank" rel="noopener">Follow itskennymoss <svg><use href="#i-arrow"/></svg></a>
+        </header>
+        <div class="posters" id="ig-hits"><!-- from main.js IG_HITS --></div>
       </div>
 
     </section>
@@ -197,22 +205,6 @@
 
         <ul class="reach__stats" id="reach-stats"><!-- from main.js PROFILE_STATS --></ul>
 
-        <div class="hits">
-          <div class="hits__bar">
-            <h3 class="hits__title"><svg><use href="#i-tiktok"/></svg> TikTok viral hits</h3>
-            <a class="btn btn--white" href="https://www.tiktok.com/@itskennymoss" target="_blank" rel="noopener">Follow @itskennymoss <svg><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="posters" id="tt-hits"><!-- from main.js TT_HITS --></div>
-        </div>
-
-        <div class="hits" id="ig-hits-wrap">
-          <div class="hits__bar">
-            <h3 class="hits__title"><svg><use href="#i-instagram"/></svg> Instagram viral hits</h3>
-            <a class="btn btn--white" href="https://www.instagram.com/itskennymoss" target="_blank" rel="noopener">Follow itskennymoss <svg><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="posters" id="ig-hits"><!-- from main.js IG_HITS --></div>
-        </div>
-
         <p class="fine" id="stats-asof"></p>
       </div>
     </section>
@@ -221,7 +213,7 @@
     <section class="section services" id="services">
       <div class="section__head">
         <h2 class="marker">Work With Me</h2>
-        <p class="section__lede">Promotion, features, bookings. Pick what you need and the booking page walks you through it.</p>
+        <p class="section__lede">Promotion, features, performances. Pick what you need and the booking page walks you through it.</p>
       </div>
       <div class="services__grid">
         <article class="svc card card--pink">
@@ -238,9 +230,9 @@
         </article>
         <article class="svc card card--purple">
           <span class="svc__num">03</span>
-          <h3>Bookings &amp; Appearances</h3>
-          <p>DJ sets, brand partnerships and special appearances. Tell me about the event and I'll send a quote.</p>
-          <a class="btn btn--black" href="book/#creative">Book my services <svg><use href="#i-arrow"/></svg></a>
+          <h3>Book Me To Perform</h3>
+          <p>Live music performances, appearances and promotional campaigns. Tell me about it and I'll send a quote.</p>
+          <a class="btn btn--black" href="book/#perform">Book me to perform <svg><use href="#i-arrow"/></svg></a>
         </article>
       </div>
     </section>

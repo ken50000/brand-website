@@ -14,26 +14,33 @@ const FORM_ENDPOINT = `https://formsubmit.co/ajax/${BOOKING_EMAIL}`;
 // price: a number in dollars, or null for "Request a quote". Keep these accurate.
 // flow: which questionnaire opens. platform: pre-picked platform for music promo.
 const SERVICES = [
-  // Option 01: content and music promotion
-  { key: "promote-song", group: "promo", name: "Promote my song", blurb: "Your track built into original videos on my pages.", price: null, flow: "music", icon: "♫" },
-  { key: "song-content", group: "promo", name: "Get my song featured in original content", blurb: "A skit, concept or moment written around your song.", price: null, flow: "music", icon: "✦" },
+  // 01 Promote something
+  { key: "promote-song", group: "promo", name: "Song promotion", blurb: "Your track built into original videos on my pages.", price: null, flow: "music", icon: "♫" },
   { key: "tiktok", group: "promo", name: "TikTok promotion", blurb: "Your song in content made for my TikTok.", price: null, flow: "music", platform: "TikTok", icon: "tiktok" },
   { key: "instagram", group: "promo", name: "Instagram promotion", blurb: "Your song in a Reel on my Instagram.", price: null, flow: "music", platform: "Instagram", icon: "instagram" },
-  { key: "cross-platform", group: "promo", name: "Cross-platform promotion", blurb: "One campaign running on TikTok and Instagram.", price: null, flow: "music", platform: "TikTok + Instagram", icon: "⇄" },
-  { key: "brand", group: "promo", name: "Promote my brand or product", blurb: "Your brand or product in content made in my voice.", price: null, flow: "brand", icon: "★" },
+  { key: "cross-platform", group: "promo", name: "Cross-platform campaign", blurb: "One campaign running on TikTok and Instagram.", price: null, flow: "music", platform: "TikTok + Instagram", icon: "⇄" },
+  { key: "brand", group: "promo", name: "Brand and product promotion", blurb: "Your brand or product in content made in my voice.", price: null, flow: "brand", icon: "★" },
   { key: "custom-campaign", group: "promo", name: "Custom promotional campaign", blurb: "A bigger plan built around your goals.", price: null, flow: "brand", icon: "✸" },
-  // Option 02: creative services
-  { key: "song-feature", group: "creative", name: "Song feature", blurb: "A verse or hook from me on your record.", price: 100, flow: "feature", icon: "🎤" },
-  { key: "feature-social", group: "creative", name: "Song feature + social promotion", blurb: "The feature, plus content promoting the song on my socials.", price: 250, flow: "feature", icon: "🔥" },
-  { key: "dj", group: "creative", name: "DJ bookings", blurb: "Clubs, parties, pop-ups and private events.", price: null, flow: "event", icon: "🎧" },
-  { key: "collab", group: "creative", name: "Music collaborations", blurb: "Building a record together from the ground up.", price: null, flow: "feature", icon: "♪" },
-  { key: "brand-partnership", group: "creative", name: "Brand partnerships", blurb: "Longer-term work with your brand.", price: null, flow: "brand", icon: "🤝" },
-  { key: "appearance", group: "creative", name: "Special appearances", blurb: "Showing up for your event, launch or show.", price: null, flow: "event", icon: "✨" },
+  // 02 Book my talent: features
+  { key: "song-feature", group: "talent", name: "Song feature", blurb: "A verse or hook from me on your record.", price: 100, flow: "feature", icon: "🎤" },
+  { key: "feature-social", group: "talent", name: "Song feature + social promotion", blurb: "The feature, plus content promoting the song on my socials.", price: 250, flow: "feature", icon: "🔥" },
+  // 02 Book my talent: Book me to perform
+  { key: "live-performance", group: "perform", num: "01", name: "Live music performance", blurb: "Book me to perform my original music at events, concerts, showcases and other live entertainment.",
+    includes: ["Live music performances", "Concert appearances", "Music showcases", "Private events", "Special performances"], price: null, flow: "performance", icon: "🎤" },
+  { key: "appearance", group: "perform", num: "02", name: "Appearances", blurb: "Book me to make an appearance at your event or be part of an entertainment opportunity.",
+    includes: ["Guest appearances", "Event appearances", "Hosted events, where applicable", "Special appearances", "Creative and entertainment events"], price: null, flow: "appearance", icon: "✨" },
+  { key: "promo-appearance", group: "perform", num: "03", name: "Promotional appearances & campaigns", blurb: "Book me for promotional work for brands, artists, events and businesses.",
+    includes: ["Brand appearances", "Promotional campaigns", "Event promotions", "Sponsored appearances", "Artist and music promotions"], price: null, flow: "promoAppearance", icon: "📣" },
 ];
+// Old links still land somewhere sensible.
+const ALIASES = { "song-content": "promote-song", dj: "live-performance", collab: "song-feature", "brand-partnership": "promo-appearance" };
 
 const FORMATS = ["Soundtrack to a TikTok", "Comedy / skit", "Concept built around the song", "Mashup", "Instagram Reel", "Dance / lip-sync", "Something custom"];
 const DELIVERABLES = ["TikTok video", "Instagram Reel", "Story or post", "A series of videos", "Event appearance", "Something custom"];
-const EVENT_TYPES = ["Club night", "Private party", "Brand event", "Festival", "Pop-up", "Launch or show", "Other"];
+const EVENT_TYPES = ["Concert or show", "Festival", "Private event", "Brand event", "Launch or pop-up", "Club or party", "Other"];
+const APPEARANCE_TYPES = ["Guest appearance", "Event appearance", "Hosting", "Special appearance", "Meet and greet", "Something else"];
+const PROMO_DELIVERABLES = ["In-person appearance", "TikTok video", "Instagram Reel", "Story or post", "Live performance", "Something custom"];
+const PLATFORMS = ["TikTok", "Instagram", "In person", "Other"];
 
 // Each flow is a list of steps; each step is a list of fields. A final Review step is added automatically.
 const FLOWS = {
@@ -74,22 +81,57 @@ const FLOWS = {
       { n: "details", l: "Anything else?", t: "textarea", full: true },
     ] },
   ],
-  event: [
+  performance: [
     { title: "You", fields: [
       { n: "name", l: "Your name", req: true, ac: "name" },
       { n: "email", l: "Email", t: "email", req: true, ac: "email" },
     ] },
     { title: "The event", fields: [
+      { n: "event", l: "Event name", req: true },
       { n: "date", l: "Event date", t: "date", req: true },
-      { n: "location", l: "Event location", req: true, ph: "Venue, city" },
-      { n: "eventtype", l: "Event type", t: "select", opts: EVENT_TYPES, req: true },
-      { n: "duration", l: "Performance duration", ph: "e.g. 2 hours" },
-      { n: "attendance", l: "Expected attendance", t: "number", ph: "e.g. 150" },
+      { n: "venue", l: "Venue and location", req: true, ph: "Venue, city", full: true },
+      { n: "duration", l: "Performance duration", req: true, ph: "e.g. 30-minute set" },
+      { n: "audience", l: "Expected audience", t: "number", ph: "e.g. 300" },
     ] },
-    { title: "The vibe", fields: [
-      { n: "music", l: "Music preferences", t: "textarea", full: true, ph: "Genres, eras, must-plays, do-not-plays..." },
-      { n: "budget", l: "Budget", ph: "e.g. $500" },
-      { n: "details", l: "Anything else?", t: "textarea", full: true },
+    { title: "The show", fields: [
+      { n: "music", l: "Music requirements", t: "textarea", full: true, ph: "Songs you'd like, sound system, live band or backing tracks, soundcheck time..." },
+      { n: "budget", l: "Budget", req: true, ph: "e.g. $800" },
+      { n: "details", l: "Additional details", t: "textarea", full: true },
+    ] },
+  ],
+  appearance: [
+    { title: "You", fields: [
+      { n: "name", l: "Your name", req: true, ac: "name" },
+      { n: "email", l: "Email", t: "email", req: true, ac: "email" },
+    ] },
+    { title: "The event", fields: [
+      { n: "eventtype", l: "Event type", t: "select", opts: EVENT_TYPES, req: true },
+      { n: "date", l: "Event date", t: "date", req: true },
+      { n: "location", l: "Location", req: true, ph: "Venue, city" },
+      { n: "audience", l: "Expected audience", t: "number", ph: "e.g. 150" },
+    ] },
+    { title: "The appearance", fields: [
+      { n: "kind", l: "What type of appearance is requested?", t: "radio", opts: APPEARANCE_TYPES, req: true, full: true },
+      { n: "time", l: "Expected time commitment", req: true, ph: "e.g. 2 hours" },
+      { n: "budget", l: "Budget", req: true, ph: "e.g. $500" },
+      { n: "details", l: "Additional details", t: "textarea", full: true },
+    ] },
+  ],
+  promoAppearance: [
+    { title: "You", fields: [
+      { n: "brand", l: "Brand or organization name", req: true, ac: "organization" },
+      { n: "contact", l: "Contact name", req: true, ac: "name" },
+      { n: "email", l: "Email", t: "email", req: true, ac: "email" },
+    ] },
+    { title: "The campaign", fields: [
+      { n: "campaign", l: "Campaign description", t: "textarea", req: true, full: true, ph: "What you're promoting and what you want people to do..." },
+      { n: "deliverables", l: "Requested deliverables (pick any)", t: "checks", opts: PROMO_DELIVERABLES, full: true },
+      { n: "platforms", l: "Platforms involved (pick any)", t: "checks", opts: PLATFORMS, full: true },
+    ] },
+    { title: "Timing and budget", fields: [
+      { n: "dates", l: "Campaign dates", req: true, ph: "e.g. March 3 to March 17" },
+      { n: "budget", l: "Budget", req: true, ph: "e.g. $1,000" },
+      { n: "details", l: "Additional details", t: "textarea", full: true },
     ] },
   ],
   feature: [
@@ -104,11 +146,11 @@ const FLOWS = {
     ] },
     { title: "Direction", fields: [
       { n: "direction", l: "Creative direction", t: "textarea", req: true, full: true, ph: "What the song is about, where my part goes, references..." },
-      { n: "package", l: "Requested package", t: "select", opts: ["Song feature ($100)", "Song feature + social promotion ($250)", "Music collaboration (quote)"], req: true, full: true },
+      { n: "package", l: "Requested package", t: "select", opts: ["Song feature ($100)", "Song feature + social promotion ($250)"], req: true, full: true },
     ] },
   ],
 };
-const PACKAGE_FOR = { "song-feature": "Song feature ($100)", "feature-social": "Song feature + social promotion ($250)", collab: "Music collaboration (quote)" };
+const PACKAGE_FOR = { "song-feature": "Song feature ($100)", "feature-social": "Song feature + social promotion ($250)" };
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -135,6 +177,18 @@ document.querySelectorAll(".svc-list").forEach((list) => {
       <span class="price-sticker${s.price == null ? " price-sticker--quote" : ""}">${priceLabel(s.price)}</span>
       <svg class="svc-btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
     </button>`).join("");
+});
+
+document.querySelectorAll(".perform-grid").forEach((grid) => {
+  grid.innerHTML = SERVICES.filter((s) => s.group === "perform").map((s, i) => `
+    <article class="pf" style="--tilt:${[-1, .8, -.6][i % 3]}deg">
+      <p class="pf__num">${s.num}</p>
+      <h4 class="pf__title">${esc(s.name)}</h4>
+      <p class="pf__blurb">${esc(s.blurb)}</p>
+      <ul class="pf__list">${s.includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <span class="price-sticker price-sticker--quote">${priceLabel(s.price)}</span>
+      <button class="btn btn--pink btn--block pf__go" type="button" data-service="${s.key}">Book this ${icon("arrow")}</button>
+    </article>`).join("");
 });
 
 /* ---------------- questionnaire ---------------- */
@@ -170,7 +224,7 @@ function openService(key, { scroll = true } = {}) {
   else { const r = form.querySelector('input[name="platform"][value="TikTok + Instagram"]'); if (r) r.checked = true; }
   if (PACKAGE_FOR[svc.key] && form.elements.package) form.elements.package.value = PACKAGE_FOR[svc.key];
   $("#flow-done").hidden = true; form.hidden = false;
-  document.querySelectorAll(".svc-btn").forEach((b) => b.classList.toggle("is-picked", b.dataset.service === key));
+  document.querySelectorAll(".svc-btn, .pf").forEach((b) => b.classList.toggle("is-picked", (b.dataset.service || b.querySelector("[data-service]")?.dataset.service) === key));
   flowEl.hidden = false;
   showStep(0, 1);
   const url = new URL(location.href); url.searchParams.set("service", key); url.hash = "request";
@@ -228,9 +282,9 @@ $("#flow-back").addEventListener("click", () => showStep(Math.max(0, step - 1), 
 $("#flow-change").addEventListener("click", () => {
   const grp = svc ? svc.group : "promo";
   flowEl.hidden = true;
-  document.querySelectorAll(".svc-btn").forEach((b) => b.classList.remove("is-picked"));
+  document.querySelectorAll(".svc-btn, .pf").forEach((b) => b.classList.remove("is-picked"));
   history.replaceState(null, "", location.pathname);
-  $(grp === "promo" ? "#promo" : "#creative").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  $(grp === "promo" ? "#promo" : grp === "perform" ? "#perform" : "#talent").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 });
 $("#done-again").addEventListener("click", () => $("#flow-change").click());
 
@@ -268,8 +322,9 @@ form.addEventListener("submit", async (e) => {
   } finally { send.disabled = false; }
 });
 
-/* ---------------- deep links: ?service=key, #creative ---------------- */
-const wanted = new URLSearchParams(location.search).get("service");
+/* ---------------- deep links: ?service=key, #talent, #perform ---------------- */
+const asked = new URLSearchParams(location.search).get("service");
+const wanted = ALIASES[asked] || asked;
 if (wanted && byKey[wanted]) openService(wanted, { scroll: false }), requestAnimationFrame(() => flowEl.scrollIntoView({ block: "start" }));
 
 /* ---------------- mobile menu ---------------- */

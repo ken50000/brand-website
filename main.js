@@ -139,7 +139,7 @@ const PACKAGES = [
 ];
 
 // package key -> service key on the booking page (book/)
-const BOOK_KEY = { feature: "song-feature", "feature-social": "feature-social", placement: "song-content" };
+const BOOK_KEY = { feature: "song-feature", "feature-social": "feature-social", placement: "promote-song" };
 
 const CONTENT_TYPES = ["Soundtrack to a TikTok", "Comedy / skit", "Concept built around the song", "Mashup", "Instagram Reel", "Dance / lip-sync", "Something custom"];
 
@@ -160,8 +160,16 @@ $("#reach-stats").innerHTML = PROFILE_STATS.map((s) => `
 const ttUrl = (id) => `https://www.tiktok.com/@itskennymoss/video/${id}`;
 const ttThumb = (id) => `<img class="thumb" src="assets/img/tt-${id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
 const tilt = (i) => [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2][i % 6];
-$("#tt-hits").innerHTML = TT_HITS.map((v, i) => `
-  <article class="poster" style="--tilt:${tilt(i)}deg">
+const num = (v) => v.views * (v.vs === "M" ? 1e6 : v.vs === "K" ? 1e3 : 1);
+const short = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : `${Math.round(n / 1e3)}K`);
+const rank = (i) => `<span class="poster__rank">#${i + 1}</span>`;
+
+// Each platform is ranked on its own numbers. TikTok and Instagram metrics are never mixed.
+const ttTop = [...TT_HITS].sort((a, b) => num(b) - num(a));
+$("#tt-sum").innerHTML = `<b>${short(ttTop.reduce((t, v) => t + num(v), 0))}</b> views across my top ${ttTop.length} TikToks`;
+$("#tt-hits").innerHTML = ttTop.map((v, i) => `
+  <article class="poster${i === 0 ? " poster--top" : ""}" style="--tilt:${tilt(i)}deg">
+    ${rank(i)}
     <button class="poster__play" type="button" data-video="${v.id}" aria-label="Watch: ${esc(v.caption)}">
       ${ttThumb(v.id)}
       <span class="poster__views"><span class="count" data-to="${v.views}" data-suffix="${v.vs}">${fmtCount(v.views, v.vs)}</span><em>views</em></span>
@@ -176,23 +184,31 @@ $("#tt-hits").innerHTML = TT_HITS.map((v, i) => `
     <a class="poster__link" href="${ttUrl(v.id)}" target="_blank" rel="noopener">Original on TikTok · ${esc(v.date)} ${icon("arrow")}</a>
   </article>`).join("");
 
-if (IG_HITS.length) {
-  $("#ig-hits").innerHTML = IG_HITS.map((v, i) => `
-    <article class="poster poster--ig" style="--tilt:${tilt(i + 1)}deg">
+const igTop = [...IG_HITS].sort((a, b) => num(b) - num(a));
+if (igTop.length) {
+  $("#ig-sum").innerHTML = `<b>${short(igTop.reduce((t, v) => t + num(v), 0))}</b> plays across my top ${igTop.length} Reels`;
+  $("#ig-hits").innerHTML = igTop.map((v, i) => `
+    <article class="poster poster--ig${i === 0 ? " poster--top" : ""}" style="--tilt:${tilt(i + 1)}deg">
+      ${rank(i)}
       <a class="poster__play" href="${v.url}" target="_blank" rel="noopener" aria-label="Watch on Instagram: ${esc(v.caption)}">
+        ${v.thumb ? `<img class="thumb" src="${v.thumb}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
         <span class="poster__views"><span class="count" data-to="${v.views}" data-suffix="${v.vs}">${fmtCount(v.views, v.vs)}</span><em>plays</em></span>
         <span class="poster__btn" aria-hidden="true">▶</span>
         <span class="poster__type">${esc(v.type || "Reel")}</span>
       </a>
       <p class="poster__cap">“${esc(v.caption)}”</p>
       <ul class="poster__meta"><li><b>${v.likes}</b> likes</li><li><b>${v.comments}</b> comments</li>${v.shares ? `<li><b>${v.shares}</b> shares</li>` : ""}</ul>
-      <a class="poster__link" href="${v.url}" target="_blank" rel="noopener">Original Reel ${icon("arrow")}</a>
+      <a class="poster__link" href="${v.url}" target="_blank" rel="noopener">Original Reel on Instagram ${icon("arrow")}</a>
     </article>`).join("");
 } else {
+  // No Reel numbers yet: show the real follower count only, never placeholder stats.
+  const ig = PROFILE_STATS.find((s) => s.label === "Instagram followers");
+  $("#ig-sum").textContent = "Reels, fits and behind-the-scenes.";
   $("#ig-hits").innerHTML = `
-    <a class="poster poster--ig poster--wide" href="https://www.instagram.com/itskennymoss" target="_blank" rel="noopener">
-      <span class="poster__views"><span class="count" data-to="11.2" data-suffix="K">11.2K</span><em>followers</em></span>
-      <span class="poster__cap">Reels, fits and photos on Instagram. Tap to see the latest.</span>
+    <a class="poster poster--ig poster--wide" href="https://www.instagram.com/itskennymoss/reels/" target="_blank" rel="noopener">
+      <span class="poster__views"><span class="count" data-to="${ig.n}" data-suffix="${ig.suffix}">${ig.n}${ig.suffix}</span><em>followers</em></span>
+      <span class="poster__cap">Follow along for the latest Reels. Tap to watch them on Instagram.</span>
+      <span class="btn btn--black">Watch Reels ${icon("arrow")}</span>
     </a>`;
 }
 
