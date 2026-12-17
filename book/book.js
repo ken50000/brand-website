@@ -26,7 +26,7 @@ document.querySelectorAll(".svc-list").forEach((list) => {
 });
 document.querySelectorAll(".perform-grid").forEach((grid) => {
   grid.innerHTML = SERVICES.filter((s) => s.group === "perform").map((s, i) => `
-    <article class="pf" style="--tilt:${[-1, .8, -.6][i % 3]}deg">
+    <article class="pf" style="--tilt:${[-1, .8, -.6, 1][i % 4]}deg">
       <p class="pf__num">${s.num}</p>
       <h4 class="pf__title">${esc(s.name)}</h4>
       <p class="pf__blurb">${esc(s.blurb)}</p>

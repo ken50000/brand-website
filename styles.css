@@ -548,7 +548,7 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
   repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px); }
 
 .flyer__copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 clamp(1rem, 4vw, 3rem) clamp(1.6rem, 4vh, 2.6rem); max-width: 1680px; margin: 0 auto; }
-.flyer__title { margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: .15em .35em; font: 400 clamp(3.6rem, 9vw, 9.5rem)/.86 "Rubik Dirt", var(--display); }
+.flyer__title { margin: 0 0 .9rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: .15em .35em; font: 400 clamp(3.6rem, 9vw, 9.5rem)/.86 "Rubik Dirt", var(--display); }
 .flyer__its { align-self: flex-start; font: 1.4rem/1 var(--display); letter-spacing: .12em; background: #000; color: var(--hot); padding: .3em .55em; border: 2px solid var(--hot); rotate: -8deg; margin-right: -.1em; }
 .tiles { display: inline-flex; filter: drop-shadow(5px 6px 0 rgba(0,0,0,.85)); }
 .tile {
@@ -558,12 +558,45 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
 }
 .tile--pink { background: var(--hot); }
 .tile:hover { translate: 0 -8px; }
-.flyer__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
-.flyer__roles { margin: 0; font: clamp(1.15rem, 1.7vw, 1.5rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
-.flyer__roles span { background: #000; padding: .1em .3em; white-space: nowrap; display: inline-block; }
-.flyer__roles i { color: var(--hot); font-style: normal; font-size: .8em; padding: 0 .15em; }
+.flyer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; }
+
+/* identity stamps: small rubber-stamp labels under the name */
+.flyer__stamps { list-style: none; margin: 0 0 1.5rem; padding: 0 0 0 clamp(0rem, 4.6vw, 5.4rem); display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.1rem; }
+.stamp {
+  position: relative; font: .95rem/1 var(--display); text-transform: uppercase; letter-spacing: .2em; color: var(--paper);
+  padding: .5em .8em .45em .95em; border: 2px solid var(--paper); outline: 1px solid rgba(244,241,234,.45); outline-offset: 3px;
+  background: rgba(8,6,9,.55); rotate: -2.5deg;
+}
+.stamp--pink { rotate: 1.8deg; translate: 0 5px; color: var(--hot); border-color: var(--hot); outline-color: rgba(255,47,180,.45); }
+.stamp--lift { rotate: -1deg; translate: 0 -3px; }
+.stamp__sep svg { display: block; width: 15px; height: 15px; fill: var(--hot); animation: starSpin 9s linear infinite; }
+.stamp__sep:nth-child(4) svg { fill: var(--lime); animation-direction: reverse; width: 12px; height: 12px; }
+@keyframes starSpin { to { rotate: 360deg; } }
+
+/* social: compact sticker icons with a hand-drawn "follow" arrow */
+.flyer__social { display: flex; align-items: center; gap: .8rem; }
+.flyer__follow { display: inline-flex; align-items: center; gap: .2rem; font: 1.25rem/1 var(--marker); color: var(--paper); rotate: -6deg; margin-right: .2rem; }
+.flyer__follow svg { width: 46px; height: 24px; fill: none; stroke: var(--hot); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.flyer.is-in .flyer__follow path { animation: draw .7s 1.2s ease-out both; }
+.sicon {
+  position: relative; display: grid; place-items: center; width: 50px; height: 50px; border: 2.5px solid #000; border-radius: 12px;
+  background: var(--paper); color: #000; box-shadow: 4px 4px 0 var(--hot); rotate: -4deg;
+  transition: rotate .25s cubic-bezier(.3,1.7,.5,1), translate .25s cubic-bezier(.3,1.7,.5,1), background .2s, box-shadow .2s;
+}
+.sicon:nth-of-type(2) { rotate: 3deg; }
+.sicon:nth-of-type(3) { rotate: -2deg; }
+.sicon svg { width: 24px; height: 24px; }
+.sicon:hover, .sicon:focus-visible { rotate: 8deg; translate: 0 -5px; background: var(--hot); box-shadow: 6px 7px 0 var(--paper); }
+.sicon--tt:hover, .sicon--tt:focus-visible { background: #000; color: #fff; box-shadow: -3px -3px 0 #25f4ee, 4px 4px 0 #fe2c55; }
+.sicon--sp:hover, .sicon--sp:focus-visible { background: var(--spotify); }
+.sicon:focus-visible { outline: 3px dashed var(--lime); outline-offset: 4px; }
+.sicon::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 4px; rotate: -3deg;
+  font: .85rem/1 var(--marker); white-space: nowrap; background: #000; color: var(--paper); padding: .35em .6em; border: 2px solid var(--paper);
+  opacity: 0; pointer-events: none; transition: opacity .15s, translate .15s;
+}
+.sicon:hover::after, .sicon:focus-visible::after { opacity: 1; translate: -50% 0; }
 .flyer__ctas { display: flex; flex-wrap: wrap; gap: .9rem; }
-.flyer .hero__quick { margin: 0; }
 .btn--big { font: 1.7rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; padding: .55em 1em .5em; border-radius: 8px; border-width: 3px; box-shadow: 6px 6px 0 var(--paper); rotate: -2deg; }
 .btn--big:hover { box-shadow: 9px 9px 0 var(--paper); }
 .btn--pink.btn--big { background: var(--hot); }
@@ -574,7 +607,8 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
 .flyer .band__track { opacity: 0; transition: opacity .9s ease; }
 .flyer.is-in .band__track { opacity: 1; }
 .flyer.is-in .tile { animation: tilePop .5s cubic-bezier(.3,1.8,.5,1) both; animation-delay: calc(.15s + var(--i) * 55ms); }
-.flyer.is-in .flyer__row { animation: fadeUp .5s .7s ease-out both; }
+.flyer.is-in .flyer__stamps { animation: fadeUp .5s .6s ease-out both; }
+.flyer.is-in .flyer__row { animation: fadeUp .5s .75s ease-out both; }
 @keyframes tilePop { from { opacity: 0; scale: 2.2; rotate: calc(var(--r) * -4); } to { opacity: 1; scale: 1; rotate: var(--r); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -588,9 +622,13 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
   .flyer__copy { position: relative; margin-top: -14vw; }
   .flyer__title { font-size: 15vw; }
   .flyer__its { font-size: 1rem; }
+  .flyer__stamps { padding-left: 0; gap: .5rem .7rem; margin-bottom: 1.3rem; }
+  .stamp { font-size: .78rem; letter-spacing: .14em; }
+  .flyer__row { gap: 1.4rem; }
+  .flyer__social { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .band__track { animation: none; }
+  .band__track, .stamp__sep svg { animation: none; }
 }
 
 /* ---------- 2. about ---------- */
