@@ -5,13 +5,7 @@
    https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz
    ============================================================ */
 
-// Where requests are delivered. The form posts to FormSubmit (formsubmit.co),
-// which emails each request to BOOKING_EMAIL. The very first request triggers a
-// one-time "Activate form" email from FormSubmit: click it once and every request
-// after that arrives normally. After activating, FormSubmit also gives you a random
-// alias you can paste in place of the address below so it isn't in the page source.
-const BOOKING_EMAIL = "campbellkennedy09@gmail.com";
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${BOOKING_EMAIL}`;
+// Booking requests are handled on the booking page: see book/book.js.
 
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz";
 const cover = (hash) => `https://i.scdn.co/image/ab67616d0000b273${hash}`;
@@ -144,6 +138,9 @@ const PACKAGES = [
   { key: "placement", name: "Viral Music Placement", price: null, items: ["TikTok content featuring your song", "Instagram Reel featuring your song", "Creative video concepts built around your music", "Music content or a mashup using your track", "Cross-platform campaigns"], note: "You choose the platforms and deliverables." },
 ];
 
+// package key -> service key on the booking page (book/)
+const BOOK_KEY = { feature: "song-feature", "feature-social": "feature-social", placement: "song-content" };
+
 const CONTENT_TYPES = ["Soundtrack to a TikTok", "Comedy / skit", "Concept built around the song", "Mashup", "Instagram Reel", "Dance / lip-sync", "Something custom"];
 
 // "Imagine your song here": real organic videos and how a song could fit.
@@ -241,7 +238,7 @@ $("#packages").innerHTML = PACKAGES.map((p, i) => `
     <p class="pk__price">${priceLabel(p.price)}</p>
     <ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
     ${p.note ? `<p class="pk__note">${esc(p.note)}</p>` : ""}
-    <button class="btn ${p.hot ? "btn--black" : "btn--pink"} btn--block" type="button" data-need="${p.key}">${p.price == null ? "Request a quote" : "Promote my music"} ${icon("arrow")}</button>
+    <a class="btn ${p.hot ? "btn--black" : "btn--pink"} btn--block" href="book/?service=${BOOK_KEY[p.key]}">${p.price == null ? "Request a quote" : "Book this package"} ${icon("arrow")}</a>
   </article>`).join("");
 
 const byId = Object.fromEntries(TT_HITS.map((v) => [v.id, v]));
@@ -263,122 +260,16 @@ $("#imagine").innerHTML = IMAGINE.map((x, i) => {
 }).join("");
 if (countIO) document.querySelectorAll("#imagine .count").forEach((el) => countIO.observe(el));
 
-/* ---------------- request form: one intake for every offer ---------------- */
-// groups decide which detail fields show for each choice
-const NEEDS = [
-  ...PACKAGES.map((p) => ({ key: p.key, label: p.name, price: priceLabel(p.price), groups: p.key === "feature" ? ["music"] : ["music", "promo", "music-promo"] })),
-  { key: "brand", label: "Brand or product promo", price: "Request a quote", groups: ["brand", "promo"] },
-  { key: "other", label: "Something else", price: "", groups: ["other"] },
-];
-const intake = $("#intake");
-$("#needs").innerHTML = NEEDS.map((n, i) => `
-  <label class="need"><input type="radio" name="need" value="${n.key}" ${i ? "" : "required"}>
-    <span><b>${esc(n.label)}</b>${n.price ? `<small>${esc(n.price)}</small>` : ""}</span></label>`).join("");
-$("#types").innerHTML = CONTENT_TYPES.map((t) => `<label class="ci"><input type="checkbox" name="types" value="${esc(t)}"> ${esc(t)}</label>`).join("");
-
-const iSteps = [...intake.querySelectorAll(".intake__step")];
-let iStep = 0;
-const currentNeed = () => NEEDS.find((n) => n.key === (intake.elements.need.value || ""));
-function applyNeed() {
-  const n = currentNeed(), groups = n ? n.groups : [];
-  intake.querySelectorAll("[data-need]").forEach((el) => {
-    const on = el.dataset.need.split(" ").some((g) => groups.includes(g));
-    el.hidden = !on;
-    el.querySelectorAll("input,select,textarea").forEach((f) => (f.disabled = !on));
-  });
-}
-intake.addEventListener("change", (e) => { if (e.target.name === "need") applyNeed(); });
-
-function setMsg(text, kind) { const m = $("#intake-msg"); m.textContent = text; m.className = `form-msg ${kind || ""}`; }
-function showStep(n) {
-  iStep = n;
-  iSteps.forEach((s, i) => (s.hidden = i !== n));
-  intake.querySelectorAll(".intake__steps li").forEach((li, i) => li.classList.toggle("on", i <= n));
-  $("#intake-back").style.visibility = n ? "visible" : "hidden";
-  $("#intake-next").hidden = n === iSteps.length - 1;
-  $("#intake-send").hidden = n !== iSteps.length - 1;
-  setMsg("");
-  if (n === iSteps.length - 1) buildReview();
-}
-const LABELS = { need: "Request", estimate: "Estimated price", name: "Name", email: "Email", song: "Song", artist: "Artist", link: "Streaming link", genre: "Genre", release: "Release date", platform: "Platform", types: "Content type", brand: "Brand / product", brandlink: "Brand link", topic: "About", when: "Target date", budget: "Budget", vision: "Vision", assets: "Files / assets", extra: "Other info" };
-function intakeData() {
-  const fd = new FormData(intake), d = {};
-  for (const k of Object.keys(LABELS)) {
-    const v = k === "types" ? fd.getAll("types").join(", ") : (fd.get(k) || "");
-    if (String(v).trim()) d[k] = String(v).trim();
-  }
-  const n = currentNeed();
-  if (n) { d.need = n.label; if (n.price) d.estimate = n.price; }
-  return d;
-}
-function buildReview() {
-  const d = intakeData();
-  $("#review").innerHTML = `<dl>${Object.entries(d).map(([k, v]) => `<dt>${LABELS[k]}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-    <p class="hint">Prices are estimates until Kenny confirms. No set number of views or engagement is promised. Sponsored content is disclosed as an ad.</p>`;
-}
-function stepValid() {
-  const bad = [...iSteps[iStep].querySelectorAll("input,select,textarea")].find((el) => !el.disabled && !el.checkValidity());
-  if (!bad) return true;
-  setMsg(bad.name === "need" ? "Pick what you need first." : "Fill in the highlighted field first.", "err");
-  bad.reportValidity();
-  return false;
-}
-$("#intake-next").addEventListener("click", () => { if (stepValid()) showStep(iStep + 1); });
-$("#intake-back").addEventListener("click", () => showStep(Math.max(0, iStep - 1)));
-
-// any [data-need] button on the page jumps to the form with that choice made
-function startRequest(key) {
-  const r = key && intake.querySelector(`input[name="need"][value="${key}"]`);
-  if (r) r.checked = true;
-  applyNeed();
-  $("#sent").hidden = true; intake.hidden = false;
-  showStep(0);
-  $("#book").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  setTimeout(() => (r ? intake.elements.name : intake.querySelector('input[name="need"]')).focus({ preventScroll: true }), 500);
-}
+/* ---------------- dialogs ---------------- */
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-need]");
-  if (b) { e.preventDefault(); startRequest(b.dataset.need); }
   const c = e.target.closest("[data-close]");
   if (c) c.closest("dialog").close();
 });
 vm.addEventListener("click", (e) => { if (e.target === vm) vm.close(); });
+// old deep link to the promo questionnaire now lives on the booking page
+if (location.hash === "#promote-my-music") location.replace("book/?service=promote-song");
 
-function mailtoFor(d) {
-  const body = Object.entries(d).map(([k, v]) => `${LABELS[k]}: ${v}`).join("\n");
-  return `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(`${d.need || "Request"} from ${d.name || ""}`)}&body=${encodeURIComponent(body)}`;
-}
-intake.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const d = intakeData(), send = $("#intake-send");
-  const done = () => {
-    $("#sent-email").textContent = d.email || "your email";
-    intake.hidden = true; $("#sent").hidden = false; $("#sent").focus();
-  };
-  if (intake.elements._honey.value) return done(); // bots fill hidden fields
-  send.disabled = true; setMsg("Sending...");
-  try {
-    const payload = { _subject: `${d.need} request from ${d.name}`, _template: "table", _captcha: "false", _replyto: d.email };
-    for (const [k, v] of Object.entries(d)) payload[LABELS[k]] = v;
-    const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || `HTTP ${r.status}`);
-    done();
-  } catch (err) {
-    const m = $("#intake-msg");
-    m.className = "form-msg err";
-    m.innerHTML = `That didn't go through. <a href="${mailtoFor(d)}">Email it instead</a> or <button class="link-btn" type="button" id="copy-email">copy Kenny's email</button>.`;
-    $("#copy-email").addEventListener("click", async (ev) => {
-      try { await navigator.clipboard.writeText(BOOKING_EMAIL); ev.target.textContent = "copied!"; } catch (_) { ev.target.textContent = BOOKING_EMAIL; }
-    });
-  } finally { send.disabled = false; }
-});
-$("#sent-again").addEventListener("click", () => { intake.reset(); applyNeed(); $("#sent").hidden = true; intake.hidden = false; showStep(0); });
-applyNeed();
-showStep(0);
-if (location.hash === "#promote-my-music") startRequest("feature-social");
-
-/* ---------------- mobile "Work with Kenny" bar ---------------- */
+/* ---------------- mobile "Book me" bar ---------------- */
 const mbar = $("#mbar");
 if ("IntersectionObserver" in window) {
   const seen = new Set();
@@ -386,7 +277,45 @@ if ("IntersectionObserver" in window) {
     ents.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
     mbar.classList.toggle("show", seen.size === 0);
   });
-  [$(".hero__ctas"), $("#book"), $(".footer")].forEach((el) => barIO.observe(el));
+  [$(".flyer__ctas"), $(".poster-cta"), $(".footer")].forEach((el) => barIO.observe(el));
+}
+
+/* ---------------- flyer intro: tiles, intro animation, parallax ---------------- */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".tiles[data-tiles]").forEach((t, w) => {
+  t.innerHTML = [...t.dataset.tiles].map((c, i) => {
+    const r = (((c.charCodeAt(0) * 13 + i * 29 + w * 7) % 13) - 6) * 0.9;
+    const y = (((c.charCodeAt(0) * 5 + i * 17) % 9) - 4) * 0.012;
+    return `<span class="tile${(i + w) % 4 === 2 ? " tile--pink" : ""}" style="--r:${r}deg;--y:${y}em;--i:${i + w * 5}">${esc(c)}</span>`;
+  }).join("");
+});
+const flyer = $("#flyer");
+if (!reduceMotion) {
+  let seenIntro = false;
+  try { seenIntro = sessionStorage.getItem("km-intro") === "1"; sessionStorage.setItem("km-intro", "1"); } catch (_) {}
+  flyer.classList.add(seenIntro ? "is-quick" : "is-intro");
+  requestAnimationFrame(() => requestAnimationFrame(() => flyer.classList.add("is-in")));
+  // parallax: pointer on desktop, scroll everywhere
+  const layers = [...flyer.querySelectorAll("[data-depth]")];
+  let px = 0, py = 0, sy = 0, queued = false;
+  const paint = () => {
+    queued = false;
+    layers.forEach((l) => {
+      const d = parseFloat(l.dataset.depth);
+      l.style.translate = `${(px * d).toFixed(1)}px ${(py * d - sy * d * 0.02).toFixed(1)}px`;
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  if (matchMedia("(pointer: fine)").matches) {
+    flyer.addEventListener("pointermove", (e) => {
+      const r = flyer.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; queue();
+    });
+    flyer.addEventListener("pointerleave", () => { px = py = 0; queue(); });
+  }
+  addEventListener("scroll", () => { const y = scrollY; if (y < innerHeight * 1.2) { sy = y; queue(); } }, { passive: true });
+} else {
+  flyer.classList.add("is-in");
 }
 
 /* ---------------- ransom-note headlines ---------------- */
