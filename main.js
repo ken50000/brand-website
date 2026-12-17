@@ -5,9 +5,9 @@
    https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz
    ============================================================ */
 
-// Where booking requests are emailed. Leave empty ("") and the form
+// Where booking requests are emailed. Set to "" and the form
 // will copy the request and open Instagram so people can DM it instead.
-const BOOKING_EMAIL = "";
+const BOOKING_EMAIL = "campbellkennedy09@gmail.com";
 
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz";
 const cover = (hash) => `https://i.scdn.co/image/ab67616d0000b273${hash}`;

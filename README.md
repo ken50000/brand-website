@@ -19,4 +19,4 @@ No build step. Open `index.html` or serve the folder (e.g. `python3 -m http.serv
 Copy the release's Spotify link (e.g. `https://open.spotify.com/album/<ID>`), then add a line to the top of `RELEASES` in `main.js`. For the cover, open `https://open.spotify.com/oembed?url=<release link>` and copy the last 24 characters of `thumbnail_url` into `cover("...")`.
 
 ## Booking form
-With `BOOKING_EMAIL` empty, the form copies the request and opens an Instagram DM. Set an email address in `main.js` to have it open a pre-filled email instead.
+The form opens a pre-filled email to `BOOKING_EMAIL` (set in `main.js`). Set it to `""` to have the form copy the request and open an Instagram DM instead.
