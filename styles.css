@@ -604,3 +604,17 @@ dialog::backdrop { background: rgba(10, 6, 10, .78); backdrop-filter: blur(3px);
   .tt--playlists { grid-column: auto; }
   .footer { padding-bottom: 6rem; }
 }
+
+/* ---------- real video stills in the viral slots ---------- */
+.poster__play .thumb, .im__vid .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; z-index: 0; transition: transform .5s ease; }
+.poster__play:has(.thumb)::after, .im__vid:has(.thumb)::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.poster__play:has(.thumb)::after { background: linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.78) 34%, rgba(0,0,0,.15) 58%, transparent 70%, rgba(0,0,0,.55) 100%); }
+.poster:nth-child(even) .poster__play:has(.thumb) { color: #000; }
+.poster:nth-child(even) .poster__play:has(.thumb)::after { background: linear-gradient(180deg, rgba(255,47,180,.97) 0%, rgba(255,47,180,.88) 34%, rgba(255,47,180,.2) 58%, transparent 70%, rgba(0,0,0,.55) 100%); }
+.im__vid:has(.thumb)::after { background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.5)); }
+.poster__play > :not(.thumb), .im__vid > :not(.thumb) { position: relative; z-index: 2; }
+.poster__play > .poster__btn, .im__vid > .poster__btn { position: absolute; }
+.im__vid > .im__slot { position: absolute; }
+.poster:nth-child(odd) .poster__play:has(.thumb) .poster__views { text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.poster__play:hover .thumb, .im__vid:hover .thumb { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .poster__play:hover .thumb, .im__vid:hover .thumb { transform: none; } }

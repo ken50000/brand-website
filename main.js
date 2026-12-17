@@ -124,6 +124,7 @@ const PROFILE_STATS = [
 
 // Top TikToks. views/likes/comments/saves/shares exactly as TikTok displays them.
 // Leave shares as null when it isn't shown publicly.
+// Each video's still lives at assets/img/tt-<id>.jpg (a frame grabbed from the public video).
 const TT_HITS = [
   { id: "7143041625780997419", views: 3.9, vs: "M", likes: "940.3K", comments: "5,034", saves: "44.4K", shares: null, caption: "#fyp", type: "Viral clip", date: "Sep 2022" },
   { id: "7249503579554303275", views: 2.8, vs: "M", likes: "692.3K", comments: "4,549", saves: "58.7K", shares: null, caption: "Mans on the drums not playin wit yall #radioheadcreep", type: "Music moment", date: "Jun 2023" },
@@ -160,10 +161,12 @@ $("#reach-stats").innerHTML = PROFILE_STATS.map((s) => `
   <li><span class="count" data-to="${s.n}" data-suffix="${s.suffix}">${s.n}${s.suffix}</span><b>${esc(s.label)}</b>${s.note ? `<small>${esc(s.note)}</small>` : ""}</li>`).join("");
 
 const ttUrl = (id) => `https://www.tiktok.com/@itskennymoss/video/${id}`;
+const ttThumb = (id) => `<img class="thumb" src="assets/img/tt-${id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
 const tilt = (i) => [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2][i % 6];
 $("#tt-hits").innerHTML = TT_HITS.map((v, i) => `
   <article class="poster" style="--tilt:${tilt(i)}deg">
     <button class="poster__play" type="button" data-video="${v.id}" aria-label="Watch: ${esc(v.caption)}">
+      ${ttThumb(v.id)}
       <span class="poster__views"><span class="count" data-to="${v.views}" data-suffix="${v.vs}">${fmtCount(v.views, v.vs)}</span><em>views</em></span>
       <span class="poster__btn" aria-hidden="true">▶</span>
       <span class="poster__type">${esc(v.type)}</span>
@@ -247,6 +250,7 @@ $("#imagine").innerHTML = IMAGINE.map((x, i) => {
   return `
   <article class="im" style="--tilt:${tilt(i + 2)}deg">
     <button class="im__vid" type="button" data-video="${v.id}" aria-label="Watch: ${esc(v.caption)}">
+      ${ttThumb(v.id)}
       <span class="im__slot">YOUR SONG HERE</span>
       <span class="poster__btn" aria-hidden="true">▶</span>
     </button>
