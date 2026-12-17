@@ -264,7 +264,7 @@ $(".wave").innerHTML = Array.from({ length: 64 }, (_, i) => `<i style="--d:${(i 
 const priceLabel = (p) => (p == null ? "Request a quote" : `$${p}`);
 $("#packages").innerHTML = PACKAGES.map((p, i) => `
   <article class="pk ${p.hot ? "pk--hot" : ""}">
-    ${p.hot ? '<span class="pk__flag">most picked</span>' : ""}
+    ${p.hot ? '<span class="pk__flag">feature + promo</span>' : ""}
     <span class="pk__num">Package 0${i + 1}</span>
     <h4>${esc(p.name)}</h4>
     <p class="pk__price">${priceLabel(p.price)}</p>
