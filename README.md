@@ -9,7 +9,7 @@ No build step. Open `index.html` or serve the folder (e.g. `python3 -m http.serv
 - `book/`: the booking page at `/book` (`book/index.html`, `book/book.css`, `book/book.js`). Edit services, prices and questionnaire questions in `book/book.js`
 - `assets/poster/`: photocopy cutouts and textures for the poster intro, made from the photos in `assets/img/`
 - `styles.css`: all styling, animations and mobile layout
-- `main.js`: **edit here** to update releases (`RELEASES`), the singles list (`TRACKS`) and the booking email (`BOOKING_EMAIL`)
+- `main.js`: **edit here** to update releases (`RELEASES`), the singles list (`TRACKS`)
 - `assets/img/`: photos from Kenny's Instagram
 
 ## Official links
