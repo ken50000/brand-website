@@ -5,9 +5,7 @@
    https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz
    ============================================================ */
 
-// Where booking requests are emailed. Set to "" and the form
-// will copy the request and open Instagram so people can DM it instead.
-const BOOKING_EMAIL = "campbellkennedy09@gmail.com";
+// Booking requests are handled on the booking page: see book/book.js.
 
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/19pX79hvvGg3JTFmDEccfz";
 const cover = (hash) => `https://i.scdn.co/image/ab67616d0000b273${hash}`;
@@ -105,42 +103,6 @@ function setMenu(open) {
 burger.addEventListener("click", () => setMenu(menu.hidden));
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 
-/* ---------------- service buttons preselect booking type ---------------- */
-document.querySelectorAll("[data-type]").forEach((a) =>
-  a.addEventListener("click", () => { $("#book-type").value = a.dataset.type; })
-);
-
-/* ---------------- booking form ---------------- */
-$("#book-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = e.target;
-  const msg = $("#form-msg");
-  if (!f.checkValidity()) {
-    msg.textContent = "Add your name, a valid email and a few details first.";
-    msg.className = "form-msg full err";
-    f.reportValidity();
-    return;
-  }
-  const d = Object.fromEntries(new FormData(f));
-  const subject = `${d.type} request from ${d.name}`;
-  const body = [
-    `Name: ${d.name}`, `Email: ${d.email}`, `Type: ${d.type}`,
-    d.date ? `Date: ${d.date}` : "", d.budget ? `Budget: ${d.budget}` : "",
-    "", d.details,
-  ].filter((l, i) => l !== "" || i === 5).join("\n");
-
-  if (BOOKING_EMAIL) {
-    window.location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    msg.textContent = "Your email app should open with the request ready. Hit send!";
-    msg.className = "form-msg full ok";
-  } else {
-    try { await navigator.clipboard.writeText(`${subject}\n\n${body}`); } catch (_) {}
-    msg.textContent = "Request copied! Paste it into a DM to @itskennymoss on Instagram (opening now).";
-    msg.className = "form-msg full ok";
-    window.open("https://ig.me/m/itskennymoss", "_blank", "noopener");
-  }
-});
-
 /* ================================================================
    VIRAL REACH: real public numbers, copied from TikTok on STATS_AS_OF.
    Update these by hand. Don't estimate: only use numbers shown on the platform.
@@ -156,6 +118,7 @@ const PROFILE_STATS = [
 
 // Top TikToks. views/likes/comments/saves/shares exactly as TikTok displays them.
 // Leave shares as null when it isn't shown publicly.
+// Each video's still lives at assets/img/tt-<id>.jpg (a frame grabbed from the public video).
 const TT_HITS = [
   { id: "7143041625780997419", views: 3.9, vs: "M", likes: "940.3K", comments: "5,034", saves: "44.4K", shares: null, caption: "#fyp", type: "Viral clip", date: "Sep 2022" },
   { id: "7249503579554303275", views: 2.8, vs: "M", likes: "692.3K", comments: "4,549", saves: "58.7K", shares: null, caption: "Mans on the drums not playin wit yall #radioheadcreep", type: "Music moment", date: "Jun 2023" },
@@ -172,10 +135,13 @@ const IG_HITS = [];
 const PACKAGES = [
   { key: "feature", name: "Song Feature", price: 100, items: ["A musical feature on your song", "Creative collaboration", "Feature delivered as agreed"] },
   { key: "feature-social", name: "Song Feature + Social Promotion", price: 250, hot: true, items: ["A musical feature on your song", "A promo video or content featuring your song", "Promotion through my social media", "Exposure to my audience"] },
-  { key: "placement", name: "Viral Music Placement", price: null, items: ["TikTok content featuring your song", "Instagram Reel featuring your song", "Creative video concepts built around your music", "DJ or music content using your track", "Cross-platform campaigns"], note: "You choose the platforms and deliverables." },
+  { key: "placement", name: "Viral Music Placement", price: null, items: ["TikTok content featuring your song", "Instagram Reel featuring your song", "Creative video concepts built around your music", "Music content or a mashup using your track", "Cross-platform campaigns"], note: "You choose the platforms and deliverables." },
 ];
 
-const CONTENT_TYPES = ["Soundtrack to a TikTok", "Comedy / skit", "Concept built around the song", "DJ mashup", "Instagram Reel", "Dance / lip-sync", "Something custom"];
+// package key -> service key on the booking page (book/)
+const BOOK_KEY = { feature: "song-feature", "feature-social": "feature-social", placement: "song-content" };
+
+const CONTENT_TYPES = ["Soundtrack to a TikTok", "Comedy / skit", "Concept built around the song", "Mashup", "Instagram Reel", "Dance / lip-sync", "Something custom"];
 
 // "Imagine your song here": real organic videos and how a song could fit.
 const IMAGINE = [
@@ -192,10 +158,12 @@ $("#reach-stats").innerHTML = PROFILE_STATS.map((s) => `
   <li><span class="count" data-to="${s.n}" data-suffix="${s.suffix}">${s.n}${s.suffix}</span><b>${esc(s.label)}</b>${s.note ? `<small>${esc(s.note)}</small>` : ""}</li>`).join("");
 
 const ttUrl = (id) => `https://www.tiktok.com/@itskennymoss/video/${id}`;
+const ttThumb = (id) => `<img class="thumb" src="assets/img/tt-${id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
 const tilt = (i) => [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2][i % 6];
 $("#tt-hits").innerHTML = TT_HITS.map((v, i) => `
   <article class="poster" style="--tilt:${tilt(i)}deg">
     <button class="poster__play" type="button" data-video="${v.id}" aria-label="Watch: ${esc(v.caption)}">
+      ${ttThumb(v.id)}
       <span class="poster__views"><span class="count" data-to="${v.views}" data-suffix="${v.vs}">${fmtCount(v.views, v.vs)}</span><em>views</em></span>
       <span class="poster__btn" aria-hidden="true">▶</span>
       <span class="poster__type">${esc(v.type)}</span>
@@ -235,7 +203,7 @@ function countUp(el) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const t0 = performance.now(), dur = 1400;
   const tick = (t) => {
-    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    const p = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
     el.textContent = (to * e).toFixed(dec) + suf;
     if (p < 1) requestAnimationFrame(tick); else el.textContent = (dec ? to.toFixed(1) : Math.round(to)) + suf;
   };
@@ -264,13 +232,13 @@ $(".wave").innerHTML = Array.from({ length: 64 }, (_, i) => `<i style="--d:${(i 
 const priceLabel = (p) => (p == null ? "Request a quote" : `$${p}`);
 $("#packages").innerHTML = PACKAGES.map((p, i) => `
   <article class="pk ${p.hot ? "pk--hot" : ""}">
-    ${p.hot ? '<span class="pk__flag">most picked</span>' : ""}
+    ${p.hot ? '<span class="pk__flag">feature + promo</span>' : ""}
     <span class="pk__num">Package 0${i + 1}</span>
     <h4>${esc(p.name)}</h4>
     <p class="pk__price">${priceLabel(p.price)}</p>
     <ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
     ${p.note ? `<p class="pk__note">${esc(p.note)}</p>` : ""}
-    <button class="btn ${p.hot ? "btn--black" : "btn--pink"} btn--block" type="button" data-promote="${p.key}">${p.price == null ? "Request a quote" : "Promote my music"} ${icon("arrow")}</button>
+    <a class="btn ${p.hot ? "btn--black" : "btn--pink"} btn--block" href="book/?service=${BOOK_KEY[p.key]}">${p.price == null ? "Request a quote" : "Book this package"} ${icon("arrow")}</a>
   </article>`).join("");
 
 const byId = Object.fromEntries(TT_HITS.map((v) => [v.id, v]));
@@ -279,6 +247,7 @@ $("#imagine").innerHTML = IMAGINE.map((x, i) => {
   return `
   <article class="im" style="--tilt:${tilt(i + 2)}deg">
     <button class="im__vid" type="button" data-video="${v.id}" aria-label="Watch: ${esc(v.caption)}">
+      ${ttThumb(v.id)}
       <span class="im__slot">YOUR SONG HERE</span>
       <span class="poster__btn" aria-hidden="true">▶</span>
     </button>
@@ -291,66 +260,63 @@ $("#imagine").innerHTML = IMAGINE.map((x, i) => {
 }).join("");
 if (countIO) document.querySelectorAll("#imagine .count").forEach((el) => countIO.observe(el));
 
-/* ---------------- promote-my-music questionnaire ---------------- */
-const pm = $("#pm"), pmForm = $("#pm-form");
-$("#pm-package").innerHTML = PACKAGES.map((p, i) => `<option value="${p.key}">Package 0${i + 1}: ${esc(p.name)} (${priceLabel(p.price)})</option>`).join("") + '<option value="unsure">Not sure yet, help me choose</option>';
-$("#pm-types").innerHTML = CONTENT_TYPES.map((t) => `<label class="ci"><input type="checkbox" name="types" value="${esc(t)}"> ${esc(t)}</label>`).join("");
-let step = 0;
-const steps = [...pmForm.querySelectorAll(".pm__step")];
-function showStep(n) {
-  step = n;
-  steps.forEach((s, i) => (s.hidden = i !== n));
-  pmForm.querySelectorAll(".pm__steps li").forEach((li, i) => li.classList.toggle("on", i <= n));
-  $("#pm-back").style.visibility = n ? "visible" : "hidden";
-  $("#pm-next").hidden = n === steps.length - 1;
-  $("#pm-send").hidden = n !== steps.length - 1;
-  $("#pm-msg").textContent = "";
-  if (n === steps.length - 1) buildReview();
-  pmForm.scrollTop = 0;
-}
-function pmData() {
-  const fd = new FormData(pmForm), d = Object.fromEntries(fd);
-  d.types = fd.getAll("types").join(", ");
-  const pk = PACKAGES.find((p) => p.key === d.package);
-  d.packageName = pk ? pk.name : "Not sure yet";
-  d.estimate = pk ? priceLabel(pk.price) : "To be discussed";
-  return d;
-}
-const REVIEW = [["packageName", "Service"], ["estimate", "Estimated price"], ["artist", "Artist"], ["email", "Email"], ["song", "Song"], ["link", "Streaming link"], ["genre", "Genre"], ["release", "Release date"], ["platform", "Platform"], ["types", "Content type"], ["goals", "Goals"], ["audience", "Target audience"], ["when", "Campaign date"], ["budget", "Budget"], ["vision", "Video vision"], ["assets", "Files / assets"], ["extra", "Other info"]];
-function buildReview() {
-  const d = pmData();
-  $("#pm-review").innerHTML = `<dl>${REVIEW.filter(([k]) => d[k]).map(([k, l]) => `<dt>${l}</dt><dd>${esc(d[k])}</dd>`).join("")}</dl>
-    <p class="hint">Prices are estimates until Kenny confirms. No set number of views or engagement is promised. Sponsored content is disclosed as an ad.</p>`;
-}
-function stepValid() {
-  const bad = [...steps[step].querySelectorAll("input,select,textarea")].find((el) => !el.checkValidity());
-  if (bad) { $("#pm-msg").textContent = "Fill in the required fields first."; $("#pm-msg").className = "form-msg err"; bad.reportValidity(); return false; }
-  return true;
-}
-function openPM(key) {
-  if (key) $("#pm-package").value = key;
-  showStep(0);
-  pm.showModal ? pm.showModal() : pm.setAttribute("open", "");
-}
+/* ---------------- dialogs ---------------- */
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-promote]");
-  if (b) { e.preventDefault(); openPM(b.dataset.promote); }
   const c = e.target.closest("[data-close]");
   if (c) c.closest("dialog").close();
 });
-[pm, vm].forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
-$("#pm-next").addEventListener("click", () => { if (stepValid()) showStep(step + 1); });
-$("#pm-back").addEventListener("click", () => showStep(Math.max(0, step - 1)));
-pmForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const d = pmData();
-  const body = REVIEW.filter(([k]) => d[k]).map(([k, l]) => `${l}: ${d[k]}`).join("\n");
-  const subject = `Music promo request: ${d.song} by ${d.artist}`;
-  window.location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + "\n\n(Attach your song, cover art or promo kit to this email if you have them.)")}`;
-  $("#pm-msg").textContent = `Your email app should open with everything filled in. Hit send! If nothing opens, email ${BOOKING_EMAIL}.`;
-  $("#pm-msg").className = "form-msg ok";
+vm.addEventListener("click", (e) => { if (e.target === vm) vm.close(); });
+// old deep link to the promo questionnaire now lives on the booking page
+if (location.hash === "#promote-my-music") location.replace("book/?service=promote-song");
+
+/* ---------------- mobile "Book me" bar ---------------- */
+const mbar = $("#mbar");
+if ("IntersectionObserver" in window) {
+  const seen = new Set();
+  const barIO = new IntersectionObserver((ents) => {
+    ents.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
+    mbar.classList.toggle("show", seen.size === 0);
+  });
+  [$(".flyer__ctas"), $(".poster-cta"), $(".footer")].forEach((el) => barIO.observe(el));
+}
+
+/* ---------------- flyer intro: tiles, intro animation, parallax ---------------- */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".tiles[data-tiles]").forEach((t, w) => {
+  t.innerHTML = [...t.dataset.tiles].map((c, i) => {
+    const r = (((c.charCodeAt(0) * 13 + i * 29 + w * 7) % 13) - 6) * 0.9;
+    const y = (((c.charCodeAt(0) * 5 + i * 17) % 9) - 4) * 0.012;
+    return `<span class="tile${(i + w) % 4 === 2 ? " tile--pink" : ""}" style="--r:${r}deg;--y:${y}em;--i:${i + w * 5}">${esc(c)}</span>`;
+  }).join("");
 });
-if (location.hash === "#promote-my-music") openPM();
+const flyer = $("#flyer");
+if (!reduceMotion) {
+  let seenIntro = false;
+  try { seenIntro = sessionStorage.getItem("km-intro") === "1"; sessionStorage.setItem("km-intro", "1"); } catch (_) {}
+  flyer.classList.add(seenIntro ? "is-quick" : "is-intro");
+  requestAnimationFrame(() => requestAnimationFrame(() => flyer.classList.add("is-in")));
+  // parallax: pointer on desktop, scroll everywhere
+  const layers = [...flyer.querySelectorAll("[data-depth]")];
+  let px = 0, py = 0, sy = 0, queued = false;
+  const paint = () => {
+    queued = false;
+    layers.forEach((l) => {
+      const d = parseFloat(l.dataset.depth);
+      l.style.translate = `${(px * d).toFixed(1)}px ${(py * d - sy * d * 0.02).toFixed(1)}px`;
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  if (matchMedia("(pointer: fine)").matches) {
+    flyer.addEventListener("pointermove", (e) => {
+      const r = flyer.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; queue();
+    });
+    flyer.addEventListener("pointerleave", () => { px = py = 0; queue(); });
+  }
+  addEventListener("scroll", () => { const y = scrollY; if (y < innerHeight * 1.2) { sy = y; queue(); } }, { passive: true });
+} else {
+  flyer.classList.add("is-in");
+}
 
 /* ---------------- ransom-note headlines ---------------- */
 document.querySelectorAll(".ransom[data-ransom]").forEach((h) => {
